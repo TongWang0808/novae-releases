@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Novae - 七个平台，一个播放器</title>
-<meta name="description" content="Novae 1.4.7 正式版：把 QQ 音乐、酷狗、酷我、网易云、华为音乐、汽水音乐与波点音乐放进同一个 Windows 播放器。歌曲列表音质徽标改为平台曲库最高档，与账号会员无关；有平台会员时优先会员通道，不再被 DIY/API 跨平台兜底。">
+<meta name="description" content="Novae 1.4.7 正式版：把 QQ 音乐、酷狗、酷我、网易云、华为音乐、汽水音乐与波点音乐放进同一个 Windows 播放器。歌曲列表音质徽标改为平台曲库最高档，与账号会员无关；有平台会员时优先会员通道，不再被 DIY/API 跨平台兜底；并修复 WebView2 低内存闪退与二次启动不显示窗口。">
 <meta name="theme-color" content="#fbfbfd">
 <meta name="color-scheme" content="light">
 <link rel="canonical" href="https://tongwang0808.github.io/novae-releases/">
@@ -742,7 +742,7 @@ h3{font-size:clamp(30px,3.5vw,45px);line-height:1.1}
       <div class="update-body reveal" style="--delay:70ms">
         <p class="eyebrow">Latest Release</p>
         <h2>登录态、DIY 源与桌面歌词。</h2>
-        <p>1.4.7 把歌曲列表音质徽标改为平台曲库最高档，会员与非会员显示同一档；汽水读取 quality_map，网易云修正 fee=8，QQ 改读 size 字段。有平台会员时优先会员通道，不再被 DIY/API 跨平台兜底。</p>
+        <p>1.4.7 把歌曲列表音质徽标改为平台曲库最高档，会员与非会员显示同一档；汽水读取 quality_map，网易云修正 fee=8，QQ 改读 size 字段。有平台会员时优先会员通道，不再被 DIY/API 跨平台兜底；同时修复 WebView2 低内存闪退与二次启动不显示窗口。</p>
         <div class="update-rows">
           <div class="update-row"><em>01</em><p><b>登录态搜索</b>　有平台账号时走账号真实接口，没有账号才匿名；登录态不可用直接报错，不再静默退回匿名。游客态保留七平台“选择平台”下拉，可切换华为、网易云、QQ、酷狗、酷我、汽水、波点。</p></div>
           <div class="update-row"><em>02</em><p><b>LX DIY 源</b>　支持洛雪音乐助手格式 <code>.js</code>，独立运行时执行；只消费 <code>musicUrl</code> 与可选 <code>search</code>，不内置源，不进入主搜索。直接覆盖 QQ / 网易云 / 酷狗 / 酷我。</p></div>
