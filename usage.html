@@ -324,6 +324,7 @@ details p{margin:10px 0 0;max-width:720px;color:var(--muted);font-size:12px;line
       </div>
       <div class="note"><b>升级不需要卸载旧版。</b> 便携包直接替换 exe、安装包覆盖安装到同一目录即可；账号、登录态、歌单、最近播放与下载记录保存在 <code>%APPDATA%\\Novae</code>，两种方式都不会删除。</div>
       <div class="note"><b>1.4.7 音质徽标：</b>歌曲行徽标显示该歌曲在该平台曲库中的最高档，不代表当前账号实际能播放的档位；有平台会员时播放仍优先走会员通道，不会被 DIY/API 跨平台兜底替换。</div>
+      <div class="note"><b>1.4.7 闪退修复：</b>已修复 WebView2 低内存闪退、低内存裁剪 panic 与二次点击不显示窗口；低配电脑会自动提前降级并禁用 GPU 加速。若仍遇到闪退，请反馈 <code>%APPDATA%\\Novae\\crash.log</code> 与 <code>novae.log</code>。</div>
     </section>
 
     <section class="guide-section reveal" id="login">
