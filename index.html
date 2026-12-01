@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Novae - 七个平台，一个播放器</title>
-<meta name="description" content="Novae 1.4.6 正式版：把 QQ 音乐、酷狗、酷我、网易云、华为音乐、汽水音乐与波点音乐放进同一个 Windows 播放器。新增游客七平台搜索下拉、LX DIY 源、跨平台兜底、四档音质与独立桌面歌词窗口。">
+<meta name="description" content="Novae 1.4.7 正式版：把 QQ 音乐、酷狗、酷我、网易云、华为音乐、汽水音乐与波点音乐放进同一个 Windows 播放器。歌曲列表音质徽标改为平台曲库最高档，与账号会员无关；有平台会员时优先会员通道，不再被 DIY/API 跨平台兜底。">
 <meta name="theme-color" content="#fbfbfd">
 <meta name="color-scheme" content="light">
 <link rel="canonical" href="https://tongwang0808.github.io/novae-releases/">
@@ -540,26 +540,26 @@ h3{font-size:clamp(30px,3.5vw,45px);line-height:1.1}
   <!-- ===== 首屏 ===== -->
   <header class="hero">
     <div class="wrap hero-copy">
-      <p class="eyebrow reveal">Novae 1.4.6 · Windows</p>
+      <p class="eyebrow reveal">Novae 1.4.7 · Windows</p>
       <h1 class="reveal" style="--delay:60ms"><span>七个平台。</span><span>一个播放器。</span></h1>
       <p class="hero-lead reveal" style="--delay:120ms">QQ 音乐、酷狗、酷我、网易云、华为音乐、<b>汽水音乐</b>与<b>波点音乐</b>，同时登录、随时切换。也可以不登录平台，只接一个自建或公开的云端音源。</p>
       <div class="hero-actions reveal" style="--delay:180ms">
-        <a class="btn primary" id="downloadPrimary" href="https://github.com/TongWang0808/novae-releases/releases/download/v1.4.6/Novae-1.4.6-Setup.exe" target="_blank" rel="noopener">
+        <a class="btn primary" id="downloadPrimary" href="https://github.com/TongWang0808/novae-releases/releases/download/v1.4.7/Novae-1.4.7-Setup.exe" target="_blank" rel="noopener">
           下载安装包
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 4v11m0 0 4-4m-4 4-4-4M5 20h14"/></svg>
         </a>
-        <a class="btn secondary" id="downloadPortable2" href="https://github.com/TongWang0808/novae-releases/releases/download/v1.4.6/Novae-1.4.6-Portable.exe" target="_blank" rel="noopener">便携版</a>
+        <a class="btn secondary" id="downloadPortable2" href="https://github.com/TongWang0808/novae-releases/releases/download/v1.4.7/Novae-1.4.7-Portable.exe" target="_blank" rel="noopener">便携版</a>
         <a class="text-link" href="#features">了解 Novae
           <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M2 6h8m0 0-3-3m3 3-3 3"/></svg>
         </a>
       </div>
-      <p class="hero-fine reveal" style="--delay:240ms">Windows 10 / 11 · x64<span class="sep">·</span>便携版 <span id="sizeText">61.7 MB</span><span class="sep">·</span>文件版本 1.4.6.0</p>
+      <p class="hero-fine reveal" style="--delay:240ms">Windows 10 / 11 · x64<span class="sep">·</span>便携版 <span id="sizeText">61.7 MB</span><span class="sep">·</span>文件版本 1.4.7.0</p>
     </div>
     <figure class="hero-stage reveal" style="--delay:300ms">
       <div class="hero-window">
         <img src="assets/screens/01-recommend.webp" srcset="assets/screens/960/01-recommend.webp 960w, assets/screens/01-recommend.webp 1651w" sizes="(max-width: 840px) calc(100vw - 30px), 1100px" alt="Novae 推荐页，包含每日专辑、音乐盲盒、今日精选与本周热听" width="1651" height="997" fetchpriority="high">
       </div>
-      <figcaption class="hero-caption"><span>推荐页 · 音乐盲盒 · 今日精选 · 本周热听</span><span>Novae 1.4.6 实机界面</span></figcaption>
+      <figcaption class="hero-caption"><span>推荐页 · 音乐盲盒 · 今日精选 · 本周热听</span><span>Novae 1.4.7 实机界面</span></figcaption>
     </figure>
   </header>
 
@@ -711,7 +711,7 @@ h3{font-size:clamp(30px,3.5vw,45px);line-height:1.1}
         <button class="thumb" type="button" aria-label="查看专辑卡片" data-title="专辑卡片，尽收眼底" data-desc="专辑信息、曲目与封面按逻辑宽度重排，窄窗口也不裁切。" data-src="assets/screens/11-albums.webp"><img src="assets/screens/thumbs/11-albums.webp" alt="" loading="lazy"></button>
         <button class="thumb" type="button" aria-label="查看反馈 QQ 群" data-title="反馈 Q 群，集思广益" data-desc="问题、建议与版本反馈直接进群说，更新方向由真实使用决定。" data-src="assets/screens/12-community.webp"><img src="assets/screens/thumbs/12-community.webp" alt="" loading="lazy"></button>
       </div>
-      <div class="gallery-foot"><span>实机截图 · Windows 10 / 11 · 1.4.6</span><span>点击缩略图切换，点击大图查看全屏</span></div>
+      <div class="gallery-foot"><span>实机截图 · Windows 10 / 11 · 1.4.7</span><span>点击缩略图切换，点击大图查看全屏</span></div>
     </div>
   </section>
 
@@ -733,16 +733,16 @@ h3{font-size:clamp(30px,3.5vw,45px);line-height:1.1}
     <div class="wrap update-grid">
       <div class="update-version reveal">
         <span class="sr-only">最新版本</span>
-        <strong id="versionText">1.4.6</strong>
+        <strong id="versionText">1.4.7</strong>
         <small>2026-12-01<br>Windows x64</small>
-        <a class="text-link" href="https://github.com/TongWang0808/novae-releases/releases/tag/v1.4.6" target="_blank" rel="noopener">完整更新说明
+        <a class="text-link" href="https://github.com/TongWang0808/novae-releases/releases/tag/v1.4.7" target="_blank" rel="noopener">完整更新说明
           <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M2 6h8m0 0-3-3m3 3-3 3"/></svg>
         </a>
       </div>
       <div class="update-body reveal" style="--delay:70ms">
         <p class="eyebrow">Latest Release</p>
         <h2>登录态、DIY 源与桌面歌词。</h2>
-        <p>1.4.6 把搜索切回账号真实数据，游客仍保留七平台搜索下拉；新增 LX DIY 源与跨平台兜底，统一四档音质，并补上独立桌面歌词窗口和 WebView2 内存防护。</p>
+        <p>1.4.7 把歌曲列表音质徽标改为平台曲库最高档，会员与非会员显示同一档；汽水读取 quality_map，网易云修正 fee=8，QQ 改读 size 字段。有平台会员时优先会员通道，不再被 DIY/API 跨平台兜底。</p>
         <div class="update-rows">
           <div class="update-row"><em>01</em><p><b>登录态搜索</b>　有平台账号时走账号真实接口，没有账号才匿名；登录态不可用直接报错，不再静默退回匿名。游客态保留七平台“选择平台”下拉，可切换华为、网易云、QQ、酷狗、酷我、汽水、波点。</p></div>
           <div class="update-row"><em>02</em><p><b>LX DIY 源</b>　支持洛雪音乐助手格式 <code>.js</code>，独立运行时执行；只消费 <code>musicUrl</code> 与可选 <code>search</code>，不内置源，不进入主搜索。直接覆盖 QQ / 网易云 / 酷狗 / 酷我。</p></div>
@@ -763,23 +763,23 @@ h3{font-size:clamp(30px,3.5vw,45px);line-height:1.1}
       <h2 class="reveal" style="--delay:50ms">把 Novae 放进桌面。<br>打开，就是播放器。</h2>
       <p class="download-lead reveal" style="--delay:100ms">两种方式任选：安装包一键装好，可选安装位置与快捷方式；便携包单文件，直接运行或替换旧版。账号、歌单、最近播放与下载记录都在 <code>%APPDATA%\Novae</code>，换包不会丢。</p>
       <div class="download-actions reveal" style="--delay:140ms">
-        <a class="btn primary" id="downloadInstaller" href="https://github.com/TongWang0808/novae-releases/releases/download/v1.4.6/Novae-1.4.6-Setup.exe" target="_blank" rel="noopener">GitHub 安装包</a>
-        <a class="btn secondary" id="downloadPortable" href="https://github.com/TongWang0808/novae-releases/releases/download/v1.4.6/Novae-1.4.6-Portable.exe" target="_blank" rel="noopener">GitHub 便携包</a>
+        <a class="btn primary" id="downloadInstaller" href="https://github.com/TongWang0808/novae-releases/releases/download/v1.4.7/Novae-1.4.7-Setup.exe" target="_blank" rel="noopener">GitHub 安装包</a>
+        <a class="btn secondary" id="downloadPortable" href="https://github.com/TongWang0808/novae-releases/releases/download/v1.4.7/Novae-1.4.7-Portable.exe" target="_blank" rel="noopener">GitHub 便携包</a>
       </div>
       <div class="download-actions download-actions-alt reveal" style="--delay:160ms">
-        <a class="text-link" id="downloadInstallerGitee" href="https://gitee.com/meiliwang0808/novae-releases-mirror/releases/download/v1.4.6/Novae-1.4.6-Setup.exe" target="_blank" rel="noopener">Gitee 安装包镜像</a>
-        <a class="text-link" id="downloadPortableGitee" href="https://gitee.com/meiliwang0808/novae-releases-mirror/releases/download/v1.4.6/Novae-1.4.6-Portable.exe" target="_blank" rel="noopener">Gitee 便携包镜像</a>
+        <a class="text-link" id="downloadInstallerGitee" href="https://gitee.com/meiliwang0808/novae-releases-mirror/releases/download/v1.4.7/Novae-1.4.7-Setup.exe" target="_blank" rel="noopener">Gitee 安装包镜像</a>
+        <a class="text-link" id="downloadPortableGitee" href="https://gitee.com/meiliwang0808/novae-releases-mirror/releases/download/v1.4.7/Novae-1.4.7-Portable.exe" target="_blank" rel="noopener">Gitee 便携包镜像</a>
       </div>
       <div class="download-spec reveal" style="--delay:180ms">
-        <div class="spec"><span>VERSION</span><b id="versionText2">1.4.6</b></div>
+        <div class="spec"><span>VERSION</span><b id="versionText2">1.4.7</b></div>
         <div class="spec"><span>PORTABLE</span><b id="sizeText2">61,672,448 字节</b></div>
         <div class="spec"><span>PLATFORM</span><b>Windows x64</b></div>
-        <div class="spec"><span>FILE VERSION</span><b>1.4.6.0</b></div>
+        <div class="spec"><span>FILE VERSION</span><b>1.4.7.0</b></div>
       </div>
       <div class="sha reveal"><span>SHA-256</span><code id="shaFull">CC9479B79D053063D060C5C2A294EC5B826786113555C1D69822A8743F9206B3</code><button class="copy" id="copySha" type="button">复制</button></div>
       <div class="install-row reveal">
-        <div class="install-item"><em>01 / SETUP</em><p>运行 <code>Novae-1.4.6-Setup.exe</code>，可自选安装目录；勾选开始菜单 / 桌面快捷方式即可，不需要管理员权限。</p></div>
-        <div class="install-item"><em>02 / PORTABLE</em><p>或下载 <code>Novae-1.4.6-Portable.exe</code>，单文件直接运行，也可以覆盖旧版 <code>Novae.exe</code>。</p></div>
+        <div class="install-item"><em>01 / SETUP</em><p>运行 <code>Novae-1.4.7-Setup.exe</code>，可自选安装目录；勾选开始菜单 / 桌面快捷方式即可，不需要管理员权限。</p></div>
+        <div class="install-item"><em>02 / PORTABLE</em><p>或下载 <code>Novae-1.4.7-Portable.exe</code>，单文件直接运行，也可以覆盖旧版 <code>Novae.exe</code>。</p></div>
         <div class="install-item"><em>03 / START</em><p>SmartScreen 提示时选择“更多信息 → 仍要运行”。更多步骤见 <a href="usage.html">使用指南</a>。</p></div>
       </div>
     </div>

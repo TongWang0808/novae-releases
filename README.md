@@ -5,30 +5,26 @@
 Novae 是基于 **Wails v2（Go + WebView2）** 构建的桌面音乐客户端。华为音乐、QQ 音乐、网易云音乐、酷狗音乐、酷我音乐、汽水音乐与波点音乐可以同时登录、随时切换；也可以不登录任何平台，只接一个自建或公开的云端音源。
 
 [![Windows](https://img.shields.io/badge/Windows-10%20%2F%2011%20x64-0b1220?style=flat-square)](https://github.com/TongWang0808/novae-releases/releases/latest)
-[![Version](https://img.shields.io/badge/version-1.4.6-4f8cff?style=flat-square)](https://github.com/TongWang0808/novae-releases/releases/tag/v1.4.6)
+[![Version](https://img.shields.io/badge/version-1.4.7-4f8cff?style=flat-square)](https://github.com/TongWang0808/novae-releases/releases/tag/v1.4.7)
 [![License](https://img.shields.io/badge/license-MIT-22c55e?style=flat-square)](LICENSE)
 
 [下载最新版](https://github.com/TongWang0808/novae-releases/releases/latest) · [Gitee 镜像](https://gitee.com/meiliwang0808/novae-releases-mirror/releases/latest) · [官网](https://tongwang0808.github.io/novae-releases/) · [更新清单](https://github.com/TongWang0808/novae-releases/blob/main/latest.json)
 
 > 本项目为独立实现，与华为、腾讯、网易、酷狗、酷我、抖音/汽水及其关联公司没有隶属、合作或代理关系。各平台名称、会员名称与相关权利归对应公司所有。Novae 不内置音源、账号或会员凭据，不破解 DRM。
 
-## 1.4.6 更新摘要
+## 1.4.7 更新摘要
 
-这是一次覆盖 **登录态搜索、LX DIY 源与跨平台兜底、四档音质、桌面歌词、本地音乐与运行稳定性** 的功能版；安装包与便携包继续双包分发。
+这是一次 **歌曲曲库最高音质徽标 + 平台会员取流优先** 的正式修复版；安装包与便携包继续双包分发。
 
-- **搜索改为登录态优先**：有平台账号时走账号真实接口，没有账号才匿名；登录态不可用时直接报错，不再静默退回匿名。游客态仍查完整七家匿名接口并保留平台下拉，登录态只查当前生效平台。
-- **账号与历史对齐真实数据**：七平台歌手页歌曲数 / 专辑数按实际返回计算；QQ 改用官方歌手接口分页拉全；最近播放取消条数上限，QQ 保留最近 300 首，删除记录可恢复，QQ / 酷狗 / 网易云开播后异步回写官方历史。
-- **账号状态与保活**：启动 2 分钟后首检，之后每 20 分钟一轮并带随机抖动；只有平台明确失效才标记，不因一次网络抖动自动删号。华为网页登录态 72 小时保活，酷狗 sidecar 固定设备 GUID，汽水补齐会员到期时间。
-- **LX DIY 自定义源**：支持洛雪音乐助手格式 `.js`，goja 独立运行时执行；`musicUrl` 为平台歌曲换音频地址，可选 `search` 只补本地音乐信息，不进入主搜索。直接覆盖 QQ / 网易云 / 酷狗 / 酷我，咪咕键忽略；华为、汽水、波点走跨平台替代。
-- **跨平台 DIY 兜底**：原平台不支持、无版权或没找到时，才到源支持的其他平台严格找同一首歌；标题、歌手 token、时长与版本标记四重校验，网络超时 / 签名失败 / 取消不换平台顶替。播放来源显示“源名 · 平台”。
-- **播放竞速**：默认账户仍是平台账号；平台取不到完整音源后，API 与 DIY 按“谁先返回完整可播流”竞速，两者都不可用才回退平台试听或报错。网易云 30 秒试听可走云端解锁。
-- **音质统一四档**：标准 / 较高 / 无损 / Hi-Res，不再按单曲 `maxQuality` 裁档；平台降档触发 DIY / API 兜底；设置页按平台分别配置默认播放与下载音质。
-- **桌面歌词**：新增独立原生置顶透明窗口，主窗口最小化到托盘仍显示；支持多显示器 / DPI、拖动锁定、翻译、字号、6 档字重、8 套主题、4 种样式、不透明度、对齐、描边、1–5 行与顶层 / 底层。
-- **本地音乐**：MP3 / FLAC 支持标题、歌手、专辑标签回写；新增 Opus、M4B、MP4、WebM、OGA、WEBA 等格式；API + DIY 源并发补齐元信息，只补信息不替换本地音频。
-- **稳定性与交互**：WebView2 启动内存检查 + 运行期内存守护；修复播放期间闪退、无边框窗口白边 / 最大化圆角 / DWM 主题；新增键盘快捷键、播放暂停淡入淡出独立配置、音量百分比与队列完整列表。
-- **默认账户只认平台账号**：API / DIY 源降级为纯兜底，不再参与默认档选择，也不改写搜索、推荐、最近播放或账号身份。
+- **音质徽标改为曲库最高档**：徽标只表示这首歌在该平台曲库里本身具有的最高音质，不再表示当前账号实际能否取到；同一首歌无论会员、非会员还是匿名都显示同一档。
+- **汽水** 改读 `label_info.quality_map`，`bit_rates` 只作补充，修复会员账号与匿名同歌不同档；**网易云** 按 `maxBrLevel / maxbr`，`fee=8` 不再误标 Hi-Res；**QQ** 在没有 `file` 时读 `size*`，缺少 size 不再按会员猜 SQ。
+- **波点 / 酷我 / 酷狗 / 华为** 分别按 `audios`、`MINFO`、各档文件 hash、`fileInfos` 取曲库最高档；波点可显示臻品音质 2.0，酷我可显示至臻音质 2.0。
+- **有会员时优先平台会员通道**：波点取流改用账号后端，会员 Cookie 进入请求；会员账号已拿到完整流时，不再因请求档位高于平台实际档位触发 DIY/API 跨平台兜底。
+- **免费歌曲也先走平台**：会员账号不再让云端 API / DIY 抢跑；只有平台彻底失败、明确无版权或只给试听时才兜底。汽水会员整曲继续走本机签名取流。
+- **前端徽标归属修正**：按歌曲自身平台选择档位表，历史记录里的 `bodian:` / `soda:` 前缀也能正确识别；悬停文案改为「该歌曲最高音质」。
+- **验证**：`go test ./...`、`go vet`、`node --check` 全部通过；Wails 构建、便携启动、静默安装 / 卸载往返通过，文件版本 `1.4.7.0`。
 
-1.4.5 的隐私弹窗、搜索计数、双包分发与 1.4.4 的桌面布局、本地音乐、云端解灰、账号持久化全部保留。
+1.4.6 的登录态优先搜索、LX DIY 源、跨平台兜底、四档音质、桌面歌词、本地音乐和 WebView2 内存守护全部保留。
 
 ## 界面
 
@@ -89,6 +85,17 @@ Novae 是基于 **Wails v2（Go + WebView2）** 构建的桌面音乐客户端�
 - **下载与更新**：单曲 / 批量下载、音质选择、下载目录、文件缺失闭环；应用内读取双端更新清单。
 
 ## 版本日志
+
+### 1.4.7（2026-12-01）
+
+- 音质徽标改为显示歌曲在该平台曲库中本身具有的最高档，与当前账号有没有会员、能不能播放无关；同一首歌在会员、非会员与匿名请求下显示同一档。
+- 汽水改读 `label_info.quality_map` 的完整曲库档位，`bit_rates` 仅作补充；网易云按 `privilege.maxBrLevel / maxbr` 取档，`fee=8` 不再误标 Hi-Res；QQ 在 `file:null` 时读 `size128 / size320 / sizeflac / sizehires / sizemaster`，缺少 size 时不再按会员状态猜 SQ。
+- 波点按 `audios`、酷我按 `MINFO`、酷狗按各档文件 hash、华为按 `fileInfos` 取曲库最高档；酷我新增「至臻音质2.0」，汽水新增「Hi-Res无损」。
+- 有平台会员时优先平台会员通道：波点取流改用账号后端，会员 Cookie 进入请求；会员账号拿到完整流后，不再因请求档位高于平台实际档位触发 DIY/API 跨平台兜底。
+- 会员账号的免费歌曲也先走平台，不再让云端 API / DIY 抢跑；平台彻底失败、明确无版权或只给试听时才兜底。
+- 前端徽标按歌曲自身来源平台选择档位表，历史记录里的 `bodian:` / `soda:` 前缀也能正确识别；悬停文案改为「该歌曲最高音质」。
+- 版本元数据统一为 `1.4.7` / `1.4.7.0`；安装包与便携包双包分发，旧版 Release 与资产全部保留。
+- `go test ./...`、`go vet`、`node --check` 全部通过；Wails 构建、便携启动、静默安装 / 卸载往返验证通过。
 
 ### 1.4.6（2026-12-01）
 
@@ -208,31 +215,31 @@ Novae 是基于 **Wails v2（Go + WebView2）** 构建的桌面音乐客户端�
 
 ## 下载与校验
 
-- 版本：**1.4.6**（Windows 文件版本 / 产品版本 `1.4.6.0`）
-- 安装包：`Novae-1.4.6-Setup.exe`　`20,867,537` 字节
-- 便携包：`Novae-1.4.6-Portable.exe`　`61,672,448` 字节
-- SHA-256（安装包）：`EF28F3BB12883D5AB9C962B53597625F50FEA523E00C4D51C69701B507EB46D3`
-- SHA-256（便携包）：`CC9479B79D053063D060C5C2A294EC5B826786113555C1D69822A8743F9206B3`
-- GitHub Releases：<https://github.com/TongWang0808/novae-releases/releases/tag/v1.4.6>
-- Gitee Releases：<https://gitee.com/meiliwang0808/novae-releases/releases/tag/v1.4.6>
-- Gitee 资产镜像：<https://gitee.com/meiliwang0808/novae-releases-mirror/releases/tag/v1.4.6>（主仓附件配额已满，两个包在本公开镜像仓；旧版内置 Gitee 更新继续可用）
+- 版本：**1.4.7**（Windows 文件版本 / 产品版本 `1.4.7.0`）
+- 安装包：`Novae-1.4.7-Setup.exe`　`20,878,441` 字节
+- 便携包：`Novae-1.4.7-Portable.exe`　`61,728,768` 字节
+- SHA-256（安装包）：`7EF7DBC21AC48619496D139283396E669AC72EDD2A3A878FF7C2F0099591F080`
+- SHA-256（便携包）：`FEE963864542AAF86E7A27922E0399F4333436033B4DD959216D0900C1DA6E91`
+- GitHub Releases：<https://github.com/TongWang0808/novae-releases/releases/tag/v1.4.7>
+- Gitee Releases：<https://gitee.com/meiliwang0808/novae-releases/releases/tag/v1.4.7>
+- Gitee 资产镜像：<https://gitee.com/meiliwang0808/novae-releases-mirror/releases/tag/v1.4.7>（主仓附件配额已满，两个包在本公开镜像仓；旧版内置 Gitee 更新继续可用）
 
 ```text
-EF28F3BB12883D5AB9C962B53597625F50FEA523E00C4D51C69701B507EB46D3  Novae-1.4.6-Setup.exe
-CC9479B79D053063D060C5C2A294EC5B826786113555C1D69822A8743F9206B3  Novae-1.4.6-Portable.exe
+7EF7DBC21AC48619496D139283396E669AC72EDD2A3A878FF7C2F0099591F080  Novae-1.4.7-Setup.exe
+FEE963864542AAF86E7A27922E0399F4333436033B4DD959216D0900C1DA6E91  Novae-1.4.7-Portable.exe
 ```
 
 ## 安装
 
 **安装包（推荐）**
 
-1. 下载并运行 `Novae-1.4.6-Setup.exe`，安装到当前用户目录 `%LOCALAPPDATA%\Programs\Novae`，不需要管理员权限。
+1. 下载并运行 `Novae-1.4.7-Setup.exe`，安装到当前用户目录 `%LOCALAPPDATA%\Programs\Novae`，不需要管理员权限。
 2. 安装过程可勾选「创建开始菜单快捷方式」（默认勾选）与「创建桌面快捷方式」（默认不勾选）；卸载时两者一并清理。
 3. 卸载只删除程序目录，`%APPDATA%\Novae` 下的账号、歌单、最近播放与下载记录保留。
 
 **便携包**
 
-1. 下载 `Novae-1.4.6-Portable.exe`。
+1. 下载 `Novae-1.4.7-Portable.exe`。
 2. 直接运行，或替换旧版 `Novae.exe`，用户数据、登录态、歌单与下载记录保留在原有 WebView2 用户目录。
 
 **通用**
