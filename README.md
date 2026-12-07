@@ -27,6 +27,8 @@ Novae 1.4.8 是把桌面端从 **Wails v2 / WebView2 + Vue 3** 迁移到 **Go + 
 1.4.7 的音质徽标与会员取流修正、1.4.6 的登录态优先搜索 / DIY 源 / 四档音质等能力仍在；历史说明可查看 [v1.4.7 发布说明](https://github.com/TongWang0808/novae-releases/releases/tag/v1.4.7)。
 ## 界面
 
+> 以下截图来自 1.4.7 及更早版本，仅作界面布局与栏目参考；1.4.8 原生版沿用同一套视觉与信息层级。
+
 <table>
 <tr>
 <td width="50%"><img src="docs/readme-1.3.9/01-recommend.png" alt="推荐页与音乐盲盒" width="100%"><br><sub>推荐页与音乐盲盒</sub></td>
