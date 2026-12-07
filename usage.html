@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Novae 使用指南 - 安装、登录与播放</title>
-<meta name="description" content="Novae 1.4.7 使用指南：安装、七个平台登录、汽水 signer、最近播放、播放队列、界面缩放、接口地址与常见问题。">
+<meta name="description" content="Novae 1.4.8 使用指南：安装、七个平台登录、汽水 signer、最近播放、播放队列、界面缩放、接口地址与常见问题。">
 <meta name="theme-color" content="#fbfbfd">
 <meta name="color-scheme" content="light">
 <link rel="canonical" href="https://tongwang0808.github.io/novae-releases/usage.html">
@@ -283,7 +283,7 @@ details p{margin:10px 0 0;max-width:720px;color:var(--muted);font-size:12px;line
         </div>
       </div>
       <aside class="guide-meta reveal" style="--delay:80ms" aria-label="指南信息">
-        <div><span>VERSION</span><b id="guideVersion">1.4.7</b></div>
+        <div><span>VERSION</span><b id="guideVersion">1.4.8</b></div>
         <div><span>PLATFORM</span><b>Windows 10 / 11 x64</b></div>
         <div><span>UPDATED</span><b>2026-12-01</b></div>
         <div><span>FORMAT</span><b>安装包 / 便携包</b></div>
@@ -291,7 +291,7 @@ details p{margin:10px 0 0;max-width:720px;color:var(--muted);font-size:12px;line
     </div>
     <figure class="guide-visual reveal" style="--delay:160ms">
       <img src="assets/screens/02-platforms.webp" srcset="assets/screens/960/02-platforms.webp 960w, assets/screens/02-platforms.webp 1651w" sizes="(max-width: 900px) calc(100vw - 30px), 1080px" alt="Novae 七大平台账号中心使用界面" width="1651" height="997" fetchpriority="high">
-      <figcaption><span>账号中心 · 七个平台同时在线</span><span>Novae 1.4.7 实机界面</span></figcaption>
+      <figcaption><span>账号中心 · 七个平台同时在线</span><span>Novae 1.4.8 · 界面参考</span></figcaption>
     </figure>
   </div>
 </header>
@@ -317,14 +317,14 @@ details p{margin:10px 0 0;max-width:720px;color:var(--muted);font-size:12px;line
       <h2>安装与升级</h2>
       <p>Novae 提供两种形态：安装包（可选安装位置与快捷方式）与便携包（单文件）。两者都不会把用户数据写进程序目录。</p>
       <div class="steps">
-        <div class="step"><em>01</em><span>安装包：运行 <code>Novae-1.4.7-Setup.exe</code>，可自选安装目录（默认 <code>%LOCALAPPDATA%\\Programs\\Novae</code>），安装过程可勾选开始菜单与桌面快捷方式。</span></div>
-        <div class="step"><em>02</em><span>便携包：下载 <code>Novae-1.4.7-Portable.exe</code>，放在固定目录（例如 <code>D:\\Apps\\Novae</code>）直接运行，或替换旧版 <code>Novae.exe</code>。</span></div>
+        <div class="step"><em>01</em><span>安装包：运行 <code>Novae-1.4.8-Setup.exe</code>，可自选安装目录（默认 <code>%LOCALAPPDATA%\\Programs\\Novae</code>），安装过程可勾选开始菜单与桌面快捷方式。</span></div>
+        <div class="step"><em>02</em><span>便携包：下载 <code>Novae-1.4.8-Portable.exe</code>，放在固定目录（例如 <code>D:\\Apps\\Novae</code>）直接运行，或替换旧版 <code>Novae.exe</code>。</span></div>
         <div class="step"><em>03</em><span>首次启动如遇 Windows SmartScreen，点击“更多信息 → 仍要运行”。这是未购买代码签名证书时的正常提示。</span></div>
-        <div class="step"><em>04</em><span>启动后可在“设置 → 关于”查看版本；1.4.7 的文件版本与产品版本均为 <code>1.4.7.0</code>。</span></div>
+        <div class="step"><em>04</em><span>启动后可在“设置 → 关于”查看版本；1.4.8 的文件版本与产品版本均为 <code>1.4.8.0</code>。</span></div>
       </div>
       <div class="note"><b>升级不需要卸载旧版。</b> 便携包直接替换 exe、安装包覆盖安装到同一目录即可；账号、登录态、歌单、最近播放与下载记录保存在 <code>%APPDATA%\\Novae</code>，两种方式都不会删除。</div>
-      <div class="note"><b>1.4.7 音质徽标：</b>歌曲行徽标显示该歌曲在该平台曲库中的最高档，不代表当前账号实际能播放的档位；有平台会员时播放仍优先走会员通道，不会被 DIY/API 跨平台兜底替换。</div>
-      <div class="note"><b>1.4.7 闪退修复：</b>已修复 WebView2 低内存闪退、低内存裁剪 panic 与二次点击不显示窗口；低配电脑会自动提前降级并禁用 GPU 加速。若仍遇到闪退，请反馈 <code>%APPDATA%\\Novae\\crash.log</code> 与 <code>novae.log</code>。</div>
+      <div class="note"><b>1.4.8 原生 UI：</b>桌面端已从 Wails / WebView2 迁移到 Go + MyGo 原生控件，不再需要 WebView2 Runtime；窗口、侧栏、播放器、歌词页与设置页全部原生渲染。</div>
+      <div class="note"><b>1.4.8 网络直连：</b>默认全直连，无代理也能正常加载；检查更新才探测代理，子进程会剥离代理环境变量。华为「我的喜欢」HTTP 400 已修复。</div>
     </section>
 
     <section class="guide-section reveal" id="login">
@@ -351,13 +351,14 @@ details p{margin:10px 0 0;max-width:720px;color:var(--muted);font-size:12px;line
     <section class="guide-section reveal" id="soda">
       <div class="section-number">03 / SODA MUSIC</div>
       <h2>汽水会员整曲</h2>
-      <p>汽水 Web 接口对会员曲目只下发 30 秒试听。要播放完整整曲，Novae 需要 PC 端签名器，并对返回的 CENC MP4 做本地解密。</p>
-      <h3>方式一：本机 SodaM signer</h3>
-      <p>安装并运行 SodaM 后，Novae 会读取 <code>%APPDATA%\sodam\config.json</code> 中的 <code>signer_url</code> 与 <code>signer_token</code>。不需要在 Novae 里重复填写。</p>
-      <h3>方式二：环境变量</h3>
-      <p>在启动 Novae 前设置 <code>QISHUI_SIGNER_URL</code> 与 <code>QISHUI_SIGNER_TOKEN</code>。适合把签名服务部署在另一台机器或容器里。</p>
-      <div class="note warn"><b>没有签名器时：</b> Novae 会自动回退到公开流或 30 秒试听，不会把加密容器直接交给播放器。签名 token 只在内存中使用，不写入日志。</div>
-    </section>
+      <p>汽水 Web 接口对会员曲目只下发 30 秒试听。1.4.8 随包内置 PC 端签名器，对返回的 CENC MP4 做本地解密，优先拿完整整曲。</p>
+      <h3>方式一：随包内置签名器（默认）</h3>
+      <p>首次使用时，Novae 会把 <code>node.exe</code>、<code>bdms.node</code> 与 <code>metasecml.dll</code> 解包到本机缓存，并用 x-helios 在本机完成签名。无需安装 SodaM，也无需填写地址。</p>
+      <h3>方式二：兼容本机 SodaM signer</h3>
+      <p>如果本机已安装并运行 SodaM，Novae 也会读取 <code>%APPDATA%\sodam\config.json</code> 中的 <code>signer_url</code> 与 <code>signer_token</code>，作为兼容入口。</p>
+      <h3>方式三：环境变量</h3>
+      <p>在启动 Novae 前设置 <code>QISHUI_SIGNER_URL</code> 与 <code>QISHUI_SIGNER_TOKEN</code>，可把签名服务部署在另一台机器或容器里。</p>
+      <div class="note warn"><b>没有可用签名器时：</b> Novae 会自动回退到公开流或 30 秒试听，不会把加密容器直接交给播放器。签名 token 只在内存中使用，不写入日志。</div>    </section>
 
     <section class="guide-section reveal" id="history">
       <div class="section-number">04 / PLAYBACK</div>
@@ -397,13 +398,13 @@ details p{margin:10px 0 0;max-width:720px;color:var(--muted);font-size:12px;line
       <div class="section-number">07 / HELP</div>
       <h2>常见问题</h2>
       <div class="faq">
-        <details><summary>启动后白屏 / 页面空白</summary><p>确认系统已安装 WebView2 Runtime；如仍空白，删除缓存目录后重启。不要删除整个用户数据目录，否则登录态会丢失。</p></details>
+        <details><summary>启动后界面未出现 / 启动失败</summary><p>1.4.8 不再依赖 WebView2。先确认没有另一个 Novae 实例占用单实例锁；若仍失败，查看 <code>%APPDATA%\\Novae\\crash.log</code> 与 <code>novae.log</code>，不要删除整个用户数据目录，否则登录态会丢失。</p></details>
         <details><summary>汽水扫码后要求二次验证</summary><p>这是汽水 2046 风控。优先使用官方验证宿主完成短信 / 滑块；如果官方窗口已完成但汽水仍未确认，请在汽水 App 内重新登录后再扫码。</p></details>
-        <details><summary>汽水会员歌只能听 30 秒</summary><p>说明没有检测到签名器。检查 <code>%APPDATA%\sodam\config.json</code> 是否存在，或设置 <code>QISHUI_SIGNER_URL</code> / <code>QISHUI_SIGNER_TOKEN</code>；签名器不可用时 Novae 会回退试听。</p></details>
+        <details><summary>汽水会员歌只能听 30 秒</summary><p>1.4.8 随包内置 node / bdms.node / metasecml.dll，首次使用会解包到本机缓存并使用 x-helios 签名。若仍回退试听，先确认 <code>%APPDATA%\\Novae</code> 可写、node.exe 未被安全软件拦截；也兼容 <code>QISHUI_SIGNER_URL</code> / <code>QISHUI_SIGNER_TOKEN</code>。</p></details>
         <details><summary>波点为什么不能新建歌单</summary><p>波点暂不支持在 Novae 内新建歌单；请在波点 App 创建后同步，Novae 内可加入 / 移出已有歌单。</p></details>
         <details><summary>接口地址为什么显示成 xxx</summary><p>这是默认脱敏。点击输入框右侧的眼睛按钮即可显示真实地址并编辑；再次隐藏后恢复脱敏。</p></details>
         <details><summary>网易云提示“登录已失效，请重新登录”</summary><p>1.4.2 起账号状态直连网易云官方接口，不再依赖本机 <code>localhost:3000</code> 云端 API。先点账号页的“检查状态”：只有官方明确返回 301 / 401 才需要重新登录；显示“暂时无法检查”通常是网络、代理或连接问题，不会清除已保存账号。</p></details>
-        <details><summary>更新后账号需要重新登录吗</summary><p>正常覆盖 exe 不需要。只有删除 WebView2 用户目录、手动清空登录态，或平台侧 token 过期时才需要重新登录。</p></details>
+        <details><summary>更新后账号需要重新登录吗</summary><p>正常覆盖 exe 不需要。只有删除 <code>%APPDATA%\\Novae</code> 下的登录态文件、手动清空登录态，或平台侧 token 过期时才需要重新登录。</p></details>
         <details><summary>播放失败但平台网页能播</summary><p>可能是会员、地区、版权或平台风控限制。可尝试切换音质、切换云端 API，或在账号页重新登录；Novae 不绕过平台鉴权。</p></details>
       </div>
     </section>
@@ -426,7 +427,7 @@ details p{margin:10px 0 0;max-width:720px;color:var(--muted);font-size:12px;line
     </div>
     <div class="footer-legal">
       <p>Novae 为独立实现，与各音乐平台及其关联公司没有隶属、合作或代理关系。各平台名称、会员名称与相关权利归对应公司所有。Novae 不内置音源、账号或会员凭据，不破解 DRM。</p>
-      <p>本指南随 1.4.7 更新；若版本号或校验值与页面不一致，以应用内“关于”和 Release 资产为准。</p>
+      <p>本指南随 1.4.8 更新；若版本号或校验值与页面不一致，以应用内“关于”和 Release 资产为准。</p>
     </div>
     <div class="footer-bottom"><span>Copyright © 2026 Novae contributors.</span><span>Windows 10 / 11 · x64</span></div>
   </div>

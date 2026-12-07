@@ -2,31 +2,29 @@
 
 **把七个音乐平台，放进同一个 Windows 播放器。**
 
-Novae 是基于 **Wails v2（Go + WebView2）** 构建的桌面音乐客户端。华为音乐、QQ 音乐、网易云音乐、酷狗音乐、酷我音乐、汽水音乐与波点音乐可以同时登录、随时切换；也可以不登录任何平台，只接一个自建或公开的云端音源。
+Novae 1.4.8 是把桌面端从 **Wails v2 / WebView2 + Vue 3** 迁移到 **Go + MyGo 原生 UI** 的正式版。华为音乐、QQ 音乐、网易云音乐、酷狗音乐、酷我音乐、汽水音乐与波点音乐可以同时登录、随时切换；也可以不登录任何平台，只接一个自建或公开的云端音源。
 
 [![Windows](https://img.shields.io/badge/Windows-10%20%2F%2011%20x64-0b1220?style=flat-square)](https://github.com/TongWang0808/novae-releases/releases/latest)
-[![Version](https://img.shields.io/badge/version-1.4.7-4f8cff?style=flat-square)](https://github.com/TongWang0808/novae-releases/releases/tag/v1.4.7)
+[![Version](https://img.shields.io/badge/version-1.4.8-4f8cff?style=flat-square)](https://github.com/TongWang0808/novae-releases/releases/tag/v1.4.8)
 [![License](https://img.shields.io/badge/license-MIT-22c55e?style=flat-square)](LICENSE)
 
 [下载最新版](https://github.com/TongWang0808/novae-releases/releases/latest) · [Gitee 镜像](https://gitee.com/meiliwang0808/novae-releases-mirror/releases/latest) · [官网](https://tongwang0808.github.io/novae-releases/) · [更新清单](https://github.com/TongWang0808/novae-releases/blob/main/latest.json)
 
 > 本项目为独立实现，与华为、腾讯、网易、酷狗、酷我、抖音/汽水及其关联公司没有隶属、合作或代理关系。各平台名称、会员名称与相关权利归对应公司所有。Novae 不内置音源、账号或会员凭据，不破解 DRM。
 
-## 1.4.7 更新摘要
+## 1.4.8 更新摘要
 
-这是一次 **歌曲曲库最高音质徽标 + 平台会员取流优先** 的正式修复版；安装包与便携包继续双包分发。
+这是一次 **架构级更新**：保留 Go 播放与平台后端，把桌面端界面层从 Wails / WebView2 整体迁移到 MyGo 原生控件，并继续提供 Setup + Portable 双包。
 
-- **音质徽标改为曲库最高档**：徽标只表示这首歌在该平台曲库里本身具有的最高音质，不再表示当前账号实际能否取到；同一首歌无论会员、非会员还是匿名都显示同一档。
-- **汽水** 改读 `label_info.quality_map`，`bit_rates` 只作补充，修复会员账号与匿名同歌不同档；**网易云** 按 `maxBrLevel / maxbr`，`fee=8` 不再误标 Hi-Res；**QQ** 在没有 `file` 时读 `size*`，缺少 size 不再按会员猜 SQ。
-- **波点 / 酷我 / 酷狗 / 华为** 分别按 `audios`、`MINFO`、各档文件 hash、`fileInfos` 取曲库最高档；波点可显示臻品音质 2.0，酷我可显示至臻音质 2.0。
-- **有会员时优先平台会员通道**：波点取流改用账号后端，会员 Cookie 进入请求；会员账号已拿到完整流时，不再因请求档位高于平台实际档位触发 DIY/API 跨平台兜底。
-- **免费歌曲也先走平台**：会员账号不再让云端 API / DIY 抢跑；只有平台彻底失败、明确无版权或只给试听时才兜底。汽水会员整曲继续走本机签名取流。
-- **前端徽标归属修正**：按歌曲自身平台选择档位表，历史记录里的 `bodian:` / `soda:` 前缀也能正确识别；悬停文案改为「该歌曲最高音质」。
-- **闪退专项修复随包生效**：修复 WebView2 提交内存耗尽、`EmptyWorkingSet` 取错 DLL 导致低内存裁剪 panic、低内存阈值过近，以及第二实例不显示窗口；低内存阈值提前到 4GB/3GB，低配自动禁用 GPU 加速。
-- **验证**：`go test ./...`、`go vet`、`node --check` 全部通过；Wails 构建、便携启动、静默安装 / 卸载往返通过，文件版本 `1.4.7.0`。
+- **原生 UI**：窗口、标题栏、侧栏、推荐/搜索/歌单/专辑/歌手/喜欢/最近/下载/本地/队列/歌词/设置/账号/音源/隐私/关于等页面全部原生渲染；96 个 Wails 桥接方法改为 Go 直调，原生构建不再嵌入 `frontend/dist`。
+- **窗口与视觉**：无边框原生窗口、自绘四按钮标题栏、单实例恢复置前、托盘/置顶/全屏/系统主题跟随；玻璃拟态、指针光斑、按压形变、页面转场、黑胶旋转与骨架动画；DirectWrite 字体栈、五档界面缩放与多屏 DPI 适配。
+- **歌单管理**：网易云、QQ、酷狗、酷我、汽水、华为 6 平台支持新建 / 改名 / 删除；波点仍受接口字段限制，提示在波点 App 内操作。
+- **网络与稳定性**：默认全直连，无代理也能正常加载；检查更新才探测代理；子进程剥离代理环境变量；修复华为「我的喜欢」HTTP 400；启动内存预检、运行期低内存降级、崩溃日志与二次启动恢复。
+- **汽水会员整曲**：node.exe、bdms.node、metasecml.dll 随包内置，本机 x-helios 签名；云端 API 只作全平台兜底，不参与平台账号的搜索、歌单、歌词与默认取流。
+- **体积**：酷狗 API gzip、node 运行时最小重打包，exe 从 121.91 MiB 降到约 88 MiB；PE subsystem 改为 GUI，补齐 7 档图标、版本信息与 DPI 清单。
+- **与 1.4.7 Wails 版的差异**：**桌面歌词未迁移**（只有歌词页全屏，没有置顶歌词窗与桌面歌词设置）；**迷你播放器主动移除**；波点歌单三操作仍未闭环。其余 1.4.6/1.4.7 的登录态搜索、LX DIY 源、跨平台兜底、四档音质、本地音乐标签回写、最近播放与官方历史回写保留。
 
-1.4.6 的登录态优先搜索、LX DIY 源、跨平台兜底、四档音质、桌面歌词、本地音乐和 WebView2 内存守护全部保留。
-
+1.4.7 的音质徽标与会员取流修正、1.4.6 的登录态优先搜索 / DIY 源 / 四档音质等能力仍在；历史说明可查看 [v1.4.7 发布说明](https://github.com/TongWang0808/novae-releases/releases/tag/v1.4.7)。
 ## 界面
 
 <table>
@@ -72,21 +70,35 @@ Novae 是基于 **Wails v2（Go + WebView2）** 构建的桌面音乐客户端�
 
 ## 核心能力
 
-- **统一播放**：七个平台共用一个播放器、队列、歌词页、中控栏与音量控制。
+- **统一播放**：七个平台共用一个播放器、队列、歌词页、中控栏与音量控制；平台账号、默认音源与云端 API 可在同一界面切换。
+- **原生界面**：Go + MyGo 原生控件渲染，不依赖 WebView2；无边框窗口、玻璃拟态、指针光斑、页面转场、黑胶旋转与统一按压形变。
+- **歌单管理**：网易云、QQ、酷狗、酷我、汽水、华为 6 平台支持在 Novae 内新建 / 改名 / 删除歌单；波点提示在 App 内操作。
 - **最近播放归属**：按实际开播的默认音源归属，预加载、续播、切音质不重复；QQ / 酷狗 / 网易云异步回写官方历史。
-- **播放队列**：完整列表 + 5 行可视区 + 右侧滚动条；沉浸模式使用 90% `--bg-elevated` 实底。
-- **汽水会员整曲**：SodaM signer / `QISHUI_SIGNER` 签名，CENC MP4 解密与本地代理；完整流优先，试听兜底。
+- **汽水会员整曲**：内置 node / bdms.node / metasecml.dll，本机 x-helios 签名，CENC MP4 解密与本地代理；完整流优先，试听兜底。
 - **波点会员**：会员标识与到期时间、官方最近播放读取与回写、歌单 / 喜欢 / 搜索 / 歌词。
 - **搜索与推荐**：搜索联想、历史搜索、歌曲 / 歌手 / 专辑三级结果；每日专辑、音乐盲盒、今日精选、本周热听。
-- **歌单同步**：平台歌单收藏、加入 / 移出已有歌单、加入前重复检测。
-- **云端兜底**：平台取流失败可切云端 API；API 不可用回退平台。
 - **LX DIY 源**：支持洛雪音乐助手格式 `.js`，平台原曲失败后按严格匹配跨平台补源；只消费 `musicUrl` 与可选 `search`，不进入主搜索。
-- **外观与缩放**：12 套主题、玻璃表面、沉浸光感、指针光斑、统一按压形变；五档界面缩放全页适配。
+- **云端兜底**：平台取流失败可切云端 API；API 不可用回退平台；平台账号功能不依赖云端 API。
+- **外观与缩放**：12 套主题、玻璃表面、沉浸光感、指针光斑、统一按压形变；五档界面缩放与多屏 DPI 适配。
 - **隐私与安全**：接口地址默认完整脱敏；已配置地址只读，点击眼睛按钮才显示真实地址并允许编辑。
-- **下载与更新**：单曲 / 批量下载、音质选择、下载目录、文件缺失闭环；应用内读取双端更新清单。
+- **下载与更新**：单曲 / 批量下载、音质选择、下载目录、文件缺失闭环；应用内读取 GitHub / Gitee 双端更新清单。
 
 ## 版本日志
 
+### 1.4.8（2026-12-07）
+
+- **桌面端 UI 架构迁移**：从 Wails v2 / WebView2 + Vue 3 迁移到 Go + MyGo 原生控件；原生构建不再嵌入 `frontend/dist`，96 个 Wails 桥接方法改为 Go 直调。
+- **原生页面全覆盖**：推荐、搜索、歌单、专辑、歌手、喜欢、最近播放、下载、本地音乐、播放队列、歌词、设置、账号、音源、隐私、关于等页面全部原生重写；共 100 个 `native_*.go`（69 实现 + 31 测试）。
+- **窗口与视觉**：无边框原生窗口、自绘四按钮标题栏、单实例恢复置前、托盘 / 置顶 / 全屏 / 系统主题跟随；玻璃拟态、指针光斑、按压形变、页面转场、黑胶旋转与骨架动画。
+- **字体与缩放**：DirectWrite 字体栈、主题 token、五档界面缩放、多屏 DPI 适配；对话框与设置页随窗口缩放保持排版。
+- **歌单管理**：网易云、QQ、酷狗、酷我、汽水、华为 6 平台新增 / 改名 / 删除实机通过；波点接口字段未公开，保留 App 内操作提示。
+- **网络直连**：默认全直连，`http.DefaultTransport.Proxy=nil`；检查更新才探测代理；子进程剥离代理环境变量；修复代理开关导致全部加载失败。
+- **华为修复**：修复「我的喜欢」HTTP 400，分页上限夹到 200。
+- **汽水会员整曲**：node.exe、bdms.node、metasecml.dll 随包内置，首次使用解包到本机，本机 x-helios 签名取流；云端 API 只作全平台兜底。
+- **稳定性与体积**：启动内存预检、运行期低内存降级、崩溃日志、二次启动恢复；酷狗 API gzip、node 运行时最小重打包；exe 从 121.91 MiB 降到约 88 MiB。
+- **版本与分发**：文件版本 / 产品版本统一为 `1.4.8.0`；继续提供 `Novae-1.4.8-Setup.exe` 与 `Novae-1.4.8-Portable.exe` 双包；旧版 GitHub / Gitee Release 与资产全部保留。
+- **验证**：`go test -tags native .` 299.068s 通过，`go test -tags native ./internal/...` 全部通过，`go vet -tags native .` 通过；官方 exe 冷启动正常创建主窗口；安装包与便携包文件属性均为 `1.4.8.0`。
+- **已知差异**：桌面歌词置顶窗口尚未迁移；迷你播放器主动移除；波点歌单三操作未闭环。
 ### 1.4.7（2026-12-01）
 
 - 音质徽标改为显示歌曲在该平台曲库中本身具有的最高档，与当前账号有没有会员、能不能播放无关；同一首歌在会员、非会员与匿名请求下显示同一档。
@@ -217,39 +229,38 @@ Novae 是基于 **Wails v2（Go + WebView2）** 构建的桌面音乐客户端�
 
 ## 下载与校验
 
-- 版本：**1.4.7**（Windows 文件版本 / 产品版本 `1.4.7.0`）
-- 安装包：`Novae-1.4.7-Setup.exe`　`20,878,441` 字节
-- 便携包：`Novae-1.4.7-Portable.exe`　`61,728,768` 字节
-- SHA-256（安装包）：`7EF7DBC21AC48619496D139283396E669AC72EDD2A3A878FF7C2F0099591F080`
-- SHA-256（便携包）：`FEE963864542AAF86E7A27922E0399F4333436033B4DD959216D0900C1DA6E91`
-- GitHub Releases：<https://github.com/TongWang0808/novae-releases/releases/tag/v1.4.7>
-- Gitee Releases：<https://gitee.com/meiliwang0808/novae-releases/releases/tag/v1.4.7>
-- Gitee 资产镜像：<https://gitee.com/meiliwang0808/novae-releases-mirror/releases/tag/v1.4.7>（主仓附件配额已满，两个包在本公开镜像仓；旧版内置 Gitee 更新继续可用）
+- 版本：**1.4.8**（Windows 文件版本 / 产品版本 `1.4.8.0`）
+- 安装包：`Novae-1.4.8-Setup.exe`　`68,226,571` 字节
+- 便携包：`Novae-1.4.8-Portable.exe`　`92,293,632` 字节
+- SHA-256（安装包）：`5C4A90B11D439F290291C5F157F2F2A3E1C38C5F87471A406512B3F2D3BFCE7F`
+- SHA-256（便携包）：`283CD5164B01F92EE68A314C547E615E9C30078467D6FDE8F4249CB8FFD7CD75`
+- GitHub Releases：<https://github.com/TongWang0808/novae-releases/releases/tag/v1.4.8>
+- Gitee Releases：<https://gitee.com/meiliwang0808/novae-releases/releases/tag/v1.4.8>
+- Gitee 资产镜像：<https://gitee.com/meiliwang0808/novae-releases-mirror/releases/tag/v1.4.8>（主仓附件配额已满，两个包在本公开镜像仓；旧版内置 Gitee 更新继续可用）
 
 ```text
-7EF7DBC21AC48619496D139283396E669AC72EDD2A3A878FF7C2F0099591F080  Novae-1.4.7-Setup.exe
-FEE963864542AAF86E7A27922E0399F4333436033B4DD959216D0900C1DA6E91  Novae-1.4.7-Portable.exe
+5C4A90B11D439F290291C5F157F2F2A3E1C38C5F87471A406512B3F2D3BFCE7F  Novae-1.4.8-Setup.exe
+283CD5164B01F92EE68A314C547E615E9C30078467D6FDE8F4249CB8FFD7CD75  Novae-1.4.8-Portable.exe
 ```
 
 ## 安装
 
 **安装包（推荐）**
 
-1. 下载并运行 `Novae-1.4.7-Setup.exe`，安装到当前用户目录 `%LOCALAPPDATA%\Programs\Novae`，不需要管理员权限。
-2. 安装过程可勾选「创建开始菜单快捷方式」（默认勾选）与「创建桌面快捷方式」（默认不勾选）；卸载时两者一并清理。
+1. 下载并运行 `Novae-1.4.8-Setup.exe`，安装到当前用户目录 `%LOCALAPPDATA%\Programs\Novae`，不需要管理员权限。
+2. 安装过程可勾选「创建开始菜单快捷方式」与「创建桌面快捷方式」；卸载时两者一并清理。
 3. 卸载只删除程序目录，`%APPDATA%\Novae` 下的账号、歌单、最近播放与下载记录保留。
 
 **便携包**
 
-1. 下载 `Novae-1.4.7-Portable.exe`。
-2. 直接运行，或替换旧版 `Novae.exe`，用户数据、登录态、歌单与下载记录保留在原有 WebView2 用户目录。
+1. 下载 `Novae-1.4.8-Portable.exe`。
+2. 直接运行，或替换旧版 `Novae.exe`，用户数据、登录态、歌单与下载记录保留在 `%APPDATA%\Novae`。
 
 **通用**
 
 4. 首次启动如遇 Windows SmartScreen，选择“更多信息 → 仍要运行”。
-5. 汽水会员整曲需本机 SodaM signer 或设置 `QISHUI_SIGNER_URL` / `QISHUI_SIGNER_TOKEN`；未配置时自动回退公开流或试听。
+5. 汽水会员整曲优先使用随包内置的 node / x-helios 本机签名器，也兼容本机 SodaM signer；无法取到完整流时回退公开流或试听。
 6. 高缩放档在“设置 → 外观 → 界面缩放”切换；推荐页与账号页按逻辑宽度重排，设置页与弹窗按完整构图整体缩放。
-
 ## 第三方与许可
 
 Novae 本体采用 MIT License，见 [LICENSE](LICENSE)。内置 sidecar、Go 模块、界面参考与接口参考的完整清单见 [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md)。
