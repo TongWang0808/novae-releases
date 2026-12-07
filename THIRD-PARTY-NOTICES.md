@@ -1,8 +1,8 @@
 # Novae 第三方开源声明
 
-更新日期：2026-11-25
+更新日期：2026-12-07
 
-适用版本：Novae 1.4.2（Windows x64）
+适用版本：Novae 1.4.8（Windows x64）
 
 Novae 本体采用 MIT License，见仓库根目录 `LICENSE`。本文件列出 Novae 在产品中实际使用、参考或分发的第三方项目及许可证信息。
 
@@ -97,9 +97,8 @@ Node.js 本身采用 MIT 许可证；其完整许可证与第三方声明见 Nod
 | 听澜 Tinglan | AGPL-3.0  | 华为音乐客户端的界面组织与交互细节                  | [https://github.com/talongao/tinglan](https://github.com/talongao/tinglan)               |
 | Melotopia  | 未标注（公开源码） | 界面组织与交互细节                          | [https://github.com/Chenlvin/Melotopia-HMOS](https://github.com/Chenlvin/Melotopia-HMOS) |
 | 沐语 2.0.0   | 非开源（闭源产品） | 沉浸光感、液态材质的视觉参考                     | [https://wutuapp.com/](https://wutuapp.com/)                                             |
-| MyGo       | MIT（框架）   | 液态材质 shader 的技术参考：边缘折射、跟随指针光斑、按压形变 | [https://github.com/egoist/mygo](https://github.com/egoist/mygo)                         |
 
-补充：`frontend/dist/premium.css` 的「沉浸光感」注释明确写了「沐语 2.0.0 液态材质的前端重建」，并注明「参考实现是 MyGo 原生 shader」。MyGo 框架为 MIT；MyGo 生态中的 MyGo Music 应用为 AGPL-3.0，两者不是同一个许可证。
+补充：原生版界面直接基于 MyGo 框架构建（MIT，见第 4 节），不再属于视觉参考；早期 Wails 版在 `frontend/dist/premium.css` 中以「沐语 2.0.0 液态材质」为视觉参考。MyGo 生态中的 MyGo Music 应用为 AGPL-3.0，两者不是同一个许可证，未使用其代码。
 
 
 
@@ -141,52 +140,38 @@ hires  RS01 .flac        Hi-Res 无损（48kHz/24bit）
 
 ## 4. 基础依赖
 
-正式 Windows x64 构建实际链接以下 Go 模块：
+正式 Windows x64 原生版（MyGo）构建实际静态链接以下 Go 模块：
 
 
 
 | 模块                                                                                          | 许可证          | 用途                            |
 | ------------------------------------------------------------------------------------------- | ------------ | ----------------------------- |
-| [github.com/wailsapp/wails/v2](https://github.com/wailsapp/wails/v2) v2.17.1                | MIT          | Go + WebView2 桌面框架            |
-| [github.com/wailsapp/go-webview2](https://github.com/wailsapp/go-webview2) v1.0.22          | MIT          | Wails 的 WebView2 绑定           |
+| [github.com/egoist/mygo](https://github.com/egoist/mygo) v0.10.0                              | MIT          | 原生 UI 框架（窗口、渲染、事件）             |
+| [github.com/go-text/typesetting](https://github.com/go-text/typesetting) v0.3.5               | Unlicense OR BSD-3-Clause | MyGo 依赖 · 文本排版         |
+| [github.com/ebitengine/purego](https://github.com/ebitengine/purego) v0.11.1                  | Apache-2.0   | MyGo 依赖 · 无 cgo 调用系统库            |
+| [github.com/dop251/goja](https://github.com/dop251/goja) v0.0.0-20261127213540-516d13cfa287   | MIT          | 汽水 x-helios 内置签名器 JS 运行时         |
+| [github.com/dop251/goja_nodejs](https://github.com/dop251/goja_nodejs) v0.0.0-20260918173711-b481721df8a2 | MIT          | goja 依赖 · Node.js 兼容层         |
+| [github.com/dlclark/regexp2/v2](https://github.com/dlclark/regexp2/v2) v2.11.0                | MIT          | goja 依赖 · 正则表达式引擎               |
+| [github.com/dop251/base64dec](https://github.com/dop251/base64dec) v0.0.0-20231022112746-c6c9f9a96217 | BSD-3-Clause | goja 依赖 · base64 解码            |
+| [github.com/go-sourcemap/sourcemap](https://github.com/go-sourcemap/sourcemap) v2.1.4+incompatible | BSD-2-Clause | goja 依赖 · 源码映射                |
 | [github.com/gorilla/websocket](https://github.com/gorilla/websocket) v1.5.3                 | BSD-2-Clause | Chrome DevTools Protocol 登录窗口 |
-| [github.com/skip2/go-qrcode](https://github.com/skip2/go-qrcode) v0.0.0-20200617195104-da1b6568686e | MIT          | 汽水 / 波点原生扫码二维码生成            |
-| [golang.org/x/crypto](https://golang.org/x/crypto) v0.57.0                                  | BSD-3-Clause | 汽水 CENC MP4 解密、密码学原语           |
-| [golang.org/x/image](https://golang.org/x/image) v0.41.0                                    | BSD-3-Clause | WebP 封面解码、取色                  |
-| [golang.org/x/sys](https://golang.org/x/sys) v0.48.0                                        | BSD-3-Clause | Windows 注册表、DPAPI、音频会话、托盘     |
-| [golang.org/x/text](https://golang.org/x/text) v0.42.0                                      | BSD-3-Clause | GBK 歌词解码                      |
+| [github.com/skip2/go-qrcode](https://github.com/skip2/go-qrcode) v0.0.0-20200617195104-da1b6568686e | MIT          | 汽水 / 波点扫码二维码生成                 |
+| [github.com/syndtr/goleveldb](https://github.com/syndtr/goleveldb) v1.0.0                     | BSD-2-Clause | 本地偏好与缓存数据库                     |
+| [github.com/golang/snappy](https://github.com/golang/snappy) v0.0.0-20180518054509-2e65f85255db | BSD-3-Clause | goleveldb 依赖 · 压缩算法             |
+| [golang.org/x/image](https://golang.org/x/image) v0.46.0                                    | BSD-3-Clause | WebP 封面解码、取色                  |
+| [golang.org/x/text](https://golang.org/x/text) v0.43.0                                      | BSD-3-Clause | GBK 歌词解码、拼音排序、本地化              |
+| [golang.org/x/sys](https://golang.org/x/sys) v0.48.0                                        | BSD-3-Clause | Windows 系统调用                  |
 | [golang.org/x/net](https://golang.org/x/net) v0.60.0                                        | BSD-3-Clause | 网络相关依赖                        |
-| git.sr.ht/\~jackmordaunt/go-toast/v2 v2.0.3                                                 | 仓库未显示许可证文件   | Windows Toast 通知              |
-| [github.com/bep/debounce](https://github.com/bep/debounce) v1.2.1                           | MIT          | 防抖                            |
-| [github.com/gabriel-vasile/mimetype](https://github.com/gabriel-vasile/mimetype) v1.4.16    | MIT          | MIME 类型识别                     |
-| [github.com/go-ole/go-ole](https://github.com/go-ole/go-ole) v1.3.0                         | MIT          | Windows OLE                   |
-| [github.com/google/uuid](https://github.com/google/uuid) v1.6.0                             | BSD-3-Clause | UUID                          |
-| [github.com/pkg/browser](https://github.com/pkg/browser) v0.0.0-20240102092130-5ac0b6a4141c | BSD-2-Clause | 打开浏览器                         |
-| [github.com/pkg/errors](https://github.com/pkg/errors) v0.9.1                               | BSD-2-Clause | 错误处理                          |
-| [github.com/leaanthony/go-ansi-parser](https://github.com/leaanthony/go-ansi-parser) v1.6.1 | MIT          | ANSI 解析                       |
-| [github.com/leaanthony/slicer](https://github.com/leaanthony/slicer) v1.6.0                 | MIT          | 切片工具                          |
-| [github.com/leaanthony/u](https://github.com/leaanthony/u) v1.1.1                           | MIT          | 可空类型                          |
-| [github.com/leaanthony/gosod](https://github.com/leaanthony/gosod) v1.0.4                   | MIT          | 模板渲染                          |
-| [github.com/godbus/dbus/v5](https://github.com/godbus/dbus/v5) v5.1.0                       | BSD-2-Clause | Linux / 桌面总线兼容                |
-| [github.com/jchv/go-winloader](https://github.com/jchv/go-winloader) v0.0.0-20210711035445-715c2860da7e | MIT          | Windows 原生库加载                   |
-| [github.com/labstack/echo/v4](https://github.com/labstack/echo/v4) v4.16.1                  | MIT          | Wails 内部 HTTP 服务                |
-| [github.com/labstack/gommon](https://github.com/labstack/gommon) v0.5.0                     | MIT          | Echo 通用工具                       |
-| [github.com/mattn/go-colorable](https://github.com/mattn/go-colorable) v0.1.15              | MIT          | 终端颜色输出                        |
-| [github.com/mattn/go-isatty](https://github.com/mattn/go-isatty) v0.0.22                    | MIT          | 终端检测                          |
-| [github.com/valyala/bytebufferpool](https://github.com/valyala/bytebufferpool) v1.0.0       | MIT          | 字节缓冲池                          |
-| [github.com/valyala/fasttemplate](https://github.com/valyala/fasttemplate) v1.2.2           | MIT          | 快速模板渲染                        |
-| [github.com/rivo/uniseg](https://github.com/rivo/uniseg) v0.4.7                             | MIT          | Unicode 文本分段                  |
-| [github.com/samber/lo](https://github.com/samber/lo) v1.49.1                                | MIT          | 泛型工具集                         |
-| [github.com/tkrajina/go-reflector](https://github.com/tkrajina/go-reflector) v0.5.8         | Apache-2.0   | 反射工具                          |
+| [github.com/google/pprof](https://github.com/google/pprof) v0.0.0-20240727154555-813a5fbdbec8 | Apache-2.0   | 性能剖析支持                        |
 
-Wails 的 MIT 许可证原文：
+MyGo 的 MIT 许可证原文：
 
 
 
 ```
 MIT License
 
-Copyright (c) 2018-Present Lea Anthony
+Copyright (c) 2026 MyGo contributors
 
 Permission is hereby granted, free of charge, to any person obtaining a copy
 of this software and associated documentation files (the "Software"), to deal
@@ -257,7 +242,7 @@ GitHub Actions 同步模板仅使用 `actions/checkout`（MIT），不属于应�
 
 * **沐语（闭源）**：仅作为视觉参考，不使用其代码。
 
-* **MyGo（MIT）**：仅参考 shader 效果，Novae 用 CSS 语义参数重建；MyGo Music 为 AGPL-3.0，未使用其代码。
+* **MyGo（MIT）**：原生版 UI 框架，随 Novae 静态链接（见第 4 节）；MyGo Music 为 AGPL-3.0，未使用其代码。
 
 * **QQMusicApi（GPL-3.0）**：可选外部服务，不随 Novae 分发；如自行部署，请遵守其许可证。
 
@@ -265,13 +250,11 @@ GitHub Actions 同步模板仅使用 `actions/checkout`（MIT），不属于应�
 
 * **NeteaseCloudMusicApi**：GitHub 仓库已归档且当前无 LICENSE 文件；npm 包标注 MIT。后续维护优先使用 `api-enhanced`（MIT）。
 
-* **SodaM（AGPL-3.0）**：仅阅读其公开实现以核对汽水扫码、二次验证与 PC 签名流程，未复制其代码。SodaM 作为可选本机 signer 由用户自行安装，不随 Novae 分发；如后续引入其代码，需要按 AGPL-3.0 处理。
+* **SodaM（AGPL-3.0）**：仅阅读其公开实现以核对汽水扫码、二次验证与 PC 签名流程，未复制其代码；如后续引入其代码，需要按 AGPL-3.0 处理。
 
 * **mygo-music-qishui / bowen_music（未标注许可证）**：仅作为公开协议与交互参考，未复制代码，也未随包分发；许可证以各自仓库为准。
 
 * **Supabase**：匿名使用人数计数托管服务（PostgreSQL + PostgREST）；开源部分采用 Apache-2.0，托管服务按其服务条款使用。Novae 仅通过 HTTPS 调用部署在本项目的 REST RPC，不随包分发其代码。
-
-* **go-toast**：Wails 运行时依赖，上游仓库未显示许可证文件；建议在正式分发前向上游确认。
 
 从仓库可见源码静态检查看，未发现带 GPL/AGPL 版权头的复制代码；本文件不是法律意见。
 
