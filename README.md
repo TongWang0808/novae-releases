@@ -26,32 +26,32 @@ Novae 1.4.9 是在 **Go + MyGo 原生 UI** 基础上继续打磨的正式版：�
 
 ## 界面
 
-> 以下截图来自 1.4.7 及更早版本，仅作界面布局与栏目参考；1.4.9 沿用同一套视觉与信息层级，并新增音乐橱窗展（beta）与歌词动效。
+> 以下为 Novae 1.4.9 实机界面截图。
 
 <table>
 <tr>
-<td width="50%"><img src="docs/readme-1.3.9/01-recommend.png" alt="推荐页与音乐盲盒" width="100%"><br><sub>推荐页与音乐盲盒</sub></td>
-<td width="50%"><img src="docs/readme-1.3.9/02-platforms.png" alt="七大平台账号聚合" width="100%"><br><sub>七大平台，一个账号中心</sub></td>
+<td width="50%"><img src="docs/readme-1.4.9/music-showcase.png" alt="音乐橱窗，探索唱片" width="100%"><br><sub>音乐橱窗，探索唱片</sub></td>
+<td width="50%"><img src="docs/readme-1.4.9/recommend.png" alt="推荐页面，懂你想听" width="100%"><br><sub>推荐页面，懂你想听</sub></td>
 </tr>
 <tr>
-<td><img src="docs/readme-1.3.9/03-playlists.png" alt="同步平台歌单" width="100%"><br><sub>同步平台歌单</sub></td>
-<td><img src="docs/readme-1.3.9/04-search-suggest.png" alt="搜索联想与历史搜索" width="100%"><br><sub>搜索联想与历史搜索</sub></td>
+<td><img src="docs/readme-1.4.9/lx-source.png" alt="LX 音源，支持导入" width="100%"><br><sub>LX 音源，支持导入</sub></td>
+<td><img src="docs/readme-1.4.9/platform-playlists.png" alt="平台歌单，同步获取" width="100%"><br><sub>平台歌单，同步获取</sub></td>
 </tr>
 <tr>
-<td><img src="docs/readme-1.3.9/05-search.png" alt="全页搜索结果" width="100%"><br><sub>搜索结果，一览无余</sub></td>
-<td><img src="docs/readme-1.3.9/06-artist.png" alt="歌手简介大卡片" width="100%"><br><sub>歌手简介大卡片</sub></td>
+<td><img src="docs/readme-1.4.9/search-suggest.png" alt="搜索联想，历史搜索" width="100%"><br><sub>搜索联想，历史搜索</sub></td>
+<td><img src="docs/readme-1.4.9/artist-album.png" alt="歌手卡片，专辑卡片" width="100%"><br><sub>歌手卡片，专辑卡片</sub></td>
 </tr>
 <tr>
-<td><img src="docs/readme-1.3.9/07-appearance.png" alt="外观与主题设置" width="100%"><br><sub>你的外观，由你来定</sub></td>
-<td><img src="docs/readme-1.3.9/08-immersive.png" alt="大屏沉浸播放" width="100%"><br><sub>大屏播放，沉浸其中</sub></td>
+<td><img src="docs/readme-1.4.9/playlist-import.png" alt="歌单链接，完整导入" width="100%"><br><sub>歌单链接，完整导入</sub></td>
+<td><img src="docs/readme-1.4.9/theme-cursor.png" alt="主题样式，鼠标指针" width="100%"><br><sub>主题样式，鼠标指针</sub></td>
 </tr>
 <tr>
-<td><img src="docs/readme-1.3.9/09-api-fallback.png" alt="平台与 API 兜底" width="100%"><br><sub>不仅平台，API 也能兜底</sub></td>
-<td><img src="docs/readme-1.3.9/10-motion.png" alt="沉浸光感与按压形变" width="100%"><br><sub>沉浸光感，按压形变</sub></td>
+<td><img src="docs/readme-1.4.9/immersive.png" alt="沉浸播放，尽享其中" width="100%"><br><sub>沉浸播放，尽享其中</sub></td>
+<td><img src="docs/readme-1.4.9/motion-feedback.png" alt="沉浸光感，按压反馈" width="100%"><br><sub>沉浸光感，按压反馈</sub></td>
 </tr>
 <tr>
-<td><img src="docs/readme-1.3.9/11-albums.png" alt="专辑卡片" width="100%"><br><sub>专辑卡片，尽收眼底</sub></td>
-<td><img src="docs/readme-1.3.9/12-community.png" alt="反馈 QQ 群" width="100%"><br><sub>反馈 Q 群，集思广益</sub></td>
+<td><img src="docs/readme-1.4.9/audio-quality.png" alt="独立选择，平台音质" width="100%"><br><sub>独立选择，平台音质</sub></td>
+<td><img src="docs/readme-1.4.9/community.png" alt="加入群聊，欢迎反馈" width="100%"><br><sub>加入群聊，欢迎反馈</sub></td>
 </tr>
 </table>
 

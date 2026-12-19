@@ -13,7 +13,7 @@
 <link rel="icon" type="image/png" sizes="48x48" href="assets/favicon-48.png">
 <link rel="icon" type="image/png" sizes="192x192" href="assets/favicon-192.png">
 <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png">
-<link rel="preload" as="image" href="assets/screens/01-recommend.webp" imagesrcset="assets/screens/960/01-recommend.webp 960w, assets/screens/01-recommend.webp 1651w" imagesizes="(max-width: 840px) calc(100vw - 30px), 1100px" fetchpriority="high">
+<link rel="preload" as="image" href="assets/screens/music-showcase.webp" imagesrcset="assets/screens/960/music-showcase.webp 960w, assets/screens/music-showcase.webp 1072w" imagesizes="(max-width: 840px) calc(100vw - 30px), 1100px" fetchpriority="high">
 <link rel="manifest" href="site.webmanifest">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="zh_CN">
@@ -557,9 +557,9 @@ h3{font-size:clamp(30px,3.5vw,45px);line-height:1.1}
     </div>
     <figure class="hero-stage reveal" style="--delay:300ms">
       <div class="hero-window">
-        <img src="assets/screens/01-recommend.webp" srcset="assets/screens/960/01-recommend.webp 960w, assets/screens/01-recommend.webp 1651w" sizes="(max-width: 840px) calc(100vw - 30px), 1100px" alt="Novae 推荐页，包含每日专辑、音乐盲盒、今日精选与本周热听" width="1651" height="997" fetchpriority="high">
+        <img src="assets/screens/music-showcase.webp" srcset="assets/screens/960/music-showcase.webp 960w, assets/screens/music-showcase.webp 1072w" sizes="(max-width: 840px) calc(100vw - 30px), 1100px" alt="Novae 音乐橱窗展（beta）探索唱片界面" width="1072" height="677" fetchpriority="high">
       </div>
-      <figcaption class="hero-caption"><span>推荐页 · 音乐盲盒 · 今日精选 · 本周热听</span><span>Novae 1.4.9 · 界面参考</span></figcaption>
+      <figcaption class="hero-caption"><span>音乐橱窗（beta） · 探索唱片</span><span>Novae 1.4.9 · 界面参考</span></figcaption>
     </figure>
   </header>
 
@@ -595,16 +595,16 @@ h3{font-size:clamp(30px,3.5vw,45px);line-height:1.1}
         <div class="feature-copy reveal">
           <p class="eyebrow">Accounts</p>
           <h3>一个账号中心。</h3>
-          <p>七个平台同时登录、随时切换。每个平台都保留自己的官方登录入口，不做统一假登录，也不绕开平台鉴权。</p>
+          <p>七个平台同时登录、随时切换，平台歌单同步读取。每个平台都保留自己的官方登录入口，不做统一假登录，也不绕开平台鉴权。</p>
           <div class="feature-points">
             <span><i></i>扫码、QQ / 微信、手机号与网页授权</span>
             <span><i></i>会员状态、到期时间与账号资料一屏看清</span>
-            <span><i></i>登录完成后自动关窗，不留下后台进程</span>
+            <span><i></i>平台歌单同步获取，不用切回网页</span>
           </div>
         </div>
         <figure class="feature-visual reveal" style="--delay:80ms">
-          <img src="assets/screens/02-platforms.webp" srcset="assets/screens/960/02-platforms.webp 960w, assets/screens/02-platforms.webp 1651w" sizes="(max-width: 840px) calc(100vw - 30px), 540px" alt="Novae 七大平台账号中心" width="1651" height="997" loading="lazy">
-          <figcaption>七大平台，一个账号中心</figcaption>
+          <img src="assets/screens/platform-playlists.webp" srcset="assets/screens/960/platform-playlists.webp 960w, assets/screens/platform-playlists.webp 1187w" sizes="(max-width: 840px) calc(100vw - 30px), 540px" alt="Novae 平台歌单同步界面" width="1187" height="735" loading="lazy">
+          <figcaption>平台歌单，同步获取</figcaption>
         </figure>
       </div>
 
@@ -620,8 +620,8 @@ h3{font-size:clamp(30px,3.5vw,45px);line-height:1.1}
           </div>
         </div>
         <figure class="feature-visual dark-image reveal" style="--delay:80ms">
-          <img src="assets/screens/08-immersive.webp" srcset="assets/screens/960/08-immersive.webp 960w, assets/screens/08-immersive.webp 1651w" sizes="(max-width: 840px) calc(100vw - 30px), 540px" alt="Novae 大屏沉浸播放界面" width="1651" height="997" loading="lazy">
-          <figcaption>大屏播放，沉浸其中</figcaption>
+          <img src="assets/screens/immersive.webp" srcset="assets/screens/960/immersive.webp 960w, assets/screens/immersive.webp 1074w" sizes="(max-width: 840px) calc(100vw - 30px), 540px" alt="Novae 大屏沉浸播放界面" width="1074" height="676" loading="lazy">
+          <figcaption>沉浸播放，尽享其中</figcaption>
         </figure>
       </div>
 
@@ -637,8 +637,8 @@ h3{font-size:clamp(30px,3.5vw,45px);line-height:1.1}
           </div>
         </div>
         <figure class="feature-visual reveal" style="--delay:80ms">
-          <img src="assets/screens/10-motion.webp" srcset="assets/screens/960/10-motion.webp 960w, assets/screens/10-motion.webp 1467w" sizes="(max-width: 840px) calc(100vw - 30px), 540px" alt="Novae 沉浸光感、主题与按压形变设置" width="1651" height="997" loading="lazy">
-          <figcaption>沉浸光感，按压形变</figcaption>
+          <img src="assets/screens/motion-feedback.webp" srcset="assets/screens/960/motion-feedback.webp 960w, assets/screens/motion-feedback.webp 1182w" sizes="(max-width: 840px) calc(100vw - 30px), 540px" alt="Novae 沉浸光感与按压反馈设置" width="1182" height="730" loading="lazy">
+          <figcaption>沉浸光感，按压反馈</figcaption>
         </figure>
       </div>
 
@@ -670,13 +670,13 @@ h3{font-size:clamp(30px,3.5vw,45px);line-height:1.1}
           <p class="eyebrow light reveal">Screens</p>
           <h2 class="reveal" style="--delay:50ms">看得见的界面，<br>也是正在运行的界面。</h2>
         </div>
-        <p class="reveal" style="--delay:90ms">十二张实机截图，覆盖推荐、账号、歌单、搜索、歌手、主题、沉浸播放与反馈群。</p>
+        <p class="reveal" style="--delay:90ms">十二张 1.4.9 实机截图，覆盖音乐橱窗、推荐、LX 音源、平台歌单、搜索、歌手与专辑、歌单导入、主题指针、沉浸播放、音质与反馈群。</p>
       </div>
 
       <div class="showcase-stage">
         <div class="showcase-media reveal">
           <div class="showcase-frame" id="showcaseFrame">
-            <img id="showcaseImage" src="assets/screens/01-recommend.webp" srcset="assets/screens/960/01-recommend.webp 960w, assets/screens/01-recommend.webp 1651w" sizes="(max-width: 980px) calc(100vw - 30px), 785px" alt="推荐页与音乐盲盒" width="1651" height="997" loading="lazy">
+            <img id="showcaseImage" src="assets/screens/music-showcase.webp" srcset="assets/screens/960/music-showcase.webp 960w, assets/screens/music-showcase.webp 1072w" sizes="(max-width: 980px) calc(100vw - 30px), 785px" alt="音乐橱窗，探索唱片" width="1072" height="677" loading="lazy">
           </div>
           <div class="showcase-controls">
             <button class="round-btn" id="prevSlide" type="button" aria-label="上一张截图">
@@ -689,8 +689,8 @@ h3{font-size:clamp(30px,3.5vw,45px);line-height:1.1}
         </div>
         <div class="showcase-copy reveal" style="--delay:80ms">
           <div class="showcase-count" id="showcaseCounter">01 <span>/ 12</span></div>
-          <h3 id="showcaseTitle">推荐页与音乐盲盒</h3>
-          <p id="showcaseDesc">每日专辑、音乐盲盒、今日精选与本周热听，在首屏自然排开，不用先做选择。</p>
+          <h3 id="showcaseTitle">音乐橱窗，探索唱片</h3>
+          <p id="showcaseDesc">音乐橱窗展（beta）把唱片墙搬进播放器，浏览、定位与播放一气呵成。</p>
           <button class="text-link light" id="openLightbox" type="button">在全屏中查看
             <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M2 6h8m0 0-3-3m3 3-3 3"/></svg>
           </button>
@@ -698,18 +698,18 @@ h3{font-size:clamp(30px,3.5vw,45px);line-height:1.1}
       </div>
 
       <div class="thumb-strip reveal" id="thumbStrip" aria-label="界面截图缩略图">
-        <button class="thumb" type="button" aria-label="查看推荐页与音乐盲盒" aria-current="true" data-title="推荐页与音乐盲盒" data-desc="每日专辑、音乐盲盒、今日精选与本周热听，在首屏自然排开，不用先做选择。" data-src="assets/screens/01-recommend.webp"><img src="assets/screens/thumbs/01-recommend.webp" alt="" loading="lazy"></button>
-        <button class="thumb" type="button" aria-label="查看七大平台账号中心" data-title="七大平台，一个账号中心" data-desc="七种官方登录入口，会员状态、到期时间与账号资料在一屏里看清。" data-src="assets/screens/02-platforms.webp"><img src="assets/screens/thumbs/02-platforms.webp" alt="" loading="lazy"></button>
-        <button class="thumb" type="button" aria-label="查看平台歌单同步" data-title="同步平台歌单" data-desc="平台歌单与本地收藏并排，加入、移出和新建都不用切回网页。" data-src="assets/screens/03-playlists.webp"><img src="assets/screens/thumbs/03-playlists.webp" alt="" loading="lazy"></button>
-        <button class="thumb" type="button" aria-label="查看搜索联想与历史搜索" data-title="搜索联想与历史搜索" data-desc="输入一句，联想、历史和搜索结果留在同一条动线上。" data-src="assets/screens/04-search-suggest.webp"><img src="assets/screens/thumbs/04-search-suggest.webp" alt="" loading="lazy"></button>
-        <button class="thumb" type="button" aria-label="查看全页搜索结果" data-title="搜索结果，一览无余" data-desc="歌曲、歌手、专辑三类结果完整展开，不再藏在二级标签里。" data-src="assets/screens/05-search.webp"><img src="assets/screens/thumbs/05-search.webp" alt="" loading="lazy"></button>
-        <button class="thumb" type="button" aria-label="查看歌手简介大卡片" data-title="歌手简介大卡片" data-desc="简介、热门歌曲与专辑，按真实信息层级展开，来源随时可切换。" data-src="assets/screens/06-artist.webp"><img src="assets/screens/thumbs/06-artist.webp" alt="" loading="lazy"></button>
-        <button class="thumb" type="button" aria-label="查看外观与主题设置" data-title="你的外观，由你来定" data-desc="十二套主题与五档材质，界面跟着你的桌面、时间和心情走。" data-src="assets/screens/07-appearance.webp"><img src="assets/screens/thumbs/07-appearance.webp" alt="" loading="lazy"></button>
-        <button class="thumb" type="button" aria-label="查看大屏沉浸播放" data-title="大屏播放，沉浸其中" data-desc="封面、歌词与播放控制退到只剩音乐本身，适合放在第二块屏幕。" data-src="assets/screens/08-immersive.webp"><img src="assets/screens/thumbs/08-immersive.webp" alt="" loading="lazy"></button>
-        <button class="thumb" type="button" aria-label="查看平台与 API 兜底" data-title="不仅平台，API 也能兜底" data-desc="平台取流失败时接云端音源，不因为一个接口停下整段播放。" data-src="assets/screens/09-api-fallback.webp"><img src="assets/screens/thumbs/09-api-fallback.webp" alt="" loading="lazy"></button>
-        <button class="thumb" type="button" aria-label="查看沉浸光感与按压形变" data-title="沉浸光感，按压形变" data-desc="玻璃表面、指针光斑与统一按压形变，五档厚度可以细调。" data-src="assets/screens/10-motion.webp"><img src="assets/screens/thumbs/10-motion.webp" alt="" loading="lazy"></button>
-        <button class="thumb" type="button" aria-label="查看专辑卡片" data-title="专辑卡片，尽收眼底" data-desc="专辑信息、曲目与封面按逻辑宽度重排，窄窗口也不裁切。" data-src="assets/screens/11-albums.webp"><img src="assets/screens/thumbs/11-albums.webp" alt="" loading="lazy"></button>
-        <button class="thumb" type="button" aria-label="查看反馈 QQ 群" data-title="反馈 Q 群，集思广益" data-desc="问题、建议与版本反馈直接进群说，更新方向由真实使用决定。" data-src="assets/screens/12-community.webp"><img src="assets/screens/thumbs/12-community.webp" alt="" loading="lazy"></button>
+        <button class="thumb" type="button" aria-label="查看音乐橱窗，探索唱片" aria-current="true" data-title="音乐橱窗，探索唱片" data-desc="音乐橱窗展（beta）把唱片墙搬进播放器，浏览、定位与播放一气呵成。" data-src="assets/screens/music-showcase.webp"><img src="assets/screens/thumbs/music-showcase.webp" alt="" loading="lazy"></button>
+        <button class="thumb" type="button" aria-label="查看推荐页面，懂你想听" data-title="推荐页面，懂你想听" data-desc="每日专辑、音乐盲盒、今日精选与本周热听，打开就知道听什么。" data-src="assets/screens/recommend.webp"><img src="assets/screens/thumbs/recommend.webp" alt="" loading="lazy"></button>
+        <button class="thumb" type="button" aria-label="查看 LX 音源，支持导入" data-title="LX 音源，支持导入" data-desc="支持导入洛雪音乐助手格式 DIY 源，平台无源时按严格匹配跨平台补源。" data-src="assets/screens/lx-source.webp"><img src="assets/screens/thumbs/lx-source.webp" alt="" loading="lazy"></button>
+        <button class="thumb" type="button" aria-label="查看平台歌单，同步获取" data-title="平台歌单，同步获取" data-desc="七大平台歌单同步读取，在 Novae 内直接浏览、收藏与播放。" data-src="assets/screens/platform-playlists.webp"><img src="assets/screens/thumbs/platform-playlists.webp" alt="" loading="lazy"></button>
+        <button class="thumb" type="button" aria-label="查看搜索联想，历史搜索" data-title="搜索联想，历史搜索" data-desc="输入即时联想，历史搜索留在手边，歌曲、歌手与专辑一页直达。" data-src="assets/screens/search-suggest.webp"><img src="assets/screens/thumbs/search-suggest.webp" alt="" loading="lazy"></button>
+        <button class="thumb" type="button" aria-label="查看歌手卡片，专辑卡片" data-title="歌手卡片，专辑卡片" data-desc="歌手简介、热门歌曲与专辑卡片集中呈现，真实信息层级一目了然。" data-src="assets/screens/artist-album.webp"><img src="assets/screens/thumbs/artist-album.webp" alt="" loading="lazy"></button>
+        <button class="thumb" type="button" aria-label="查看歌单链接，完整导入" data-title="歌单链接，完整导入" data-desc="粘贴平台歌单分享链接即可识别并跨平台导入，收藏不丢歌。" data-src="assets/screens/playlist-import.webp"><img src="assets/screens/thumbs/playlist-import.webp" alt="" loading="lazy"></button>
+        <button class="thumb" type="button" aria-label="查看主题样式，鼠标指针" data-title="主题样式，鼠标指针" data-desc="十二套主题搭配十一套卡通鼠标指针，从界面到指针保持统一风格。" data-src="assets/screens/theme-cursor.webp"><img src="assets/screens/thumbs/theme-cursor.webp" alt="" loading="lazy"></button>
+        <button class="thumb" type="button" aria-label="查看沉浸播放，尽享其中" data-title="沉浸播放，尽享其中" data-desc="大屏沉浸播放把封面、歌词与播放控制退到只剩音乐本身。" data-src="assets/screens/immersive.webp"><img src="assets/screens/thumbs/immersive.webp" alt="" loading="lazy"></button>
+        <button class="thumb" type="button" aria-label="查看沉浸光感，按压反馈" data-title="沉浸光感，按压反馈" data-desc="五档玻璃材质、指针光斑与统一按压形变，每一次操作都有回应。" data-src="assets/screens/motion-feedback.webp"><img src="assets/screens/thumbs/motion-feedback.webp" alt="" loading="lazy"></button>
+        <button class="thumb" type="button" aria-label="查看独立选择，平台音质" data-title="独立选择，平台音质" data-desc="为每个平台独立选择默认音质，真实档位清晰列出。" data-src="assets/screens/audio-quality.webp"><img src="assets/screens/thumbs/audio-quality.webp" alt="" loading="lazy"></button>
+        <button class="thumb" type="button" aria-label="查看加入群聊，欢迎反馈" data-title="加入群聊，欢迎反馈" data-desc="扫码加入反馈群，问题、建议与版本反馈直接交流。" data-src="assets/screens/community.webp"><img src="assets/screens/thumbs/community.webp" alt="" loading="lazy"></button>
       </div>
       <div class="gallery-foot"><span>界面参考 · Windows 10 / 11 · 1.4.9</span><span>点击缩略图切换，点击大图查看全屏</span></div>
     </div>
@@ -835,7 +835,7 @@ h3{font-size:clamp(30px,3.5vw,45px);line-height:1.1}
   <button class="lightbox-close" id="lightboxClose" type="button" aria-label="关闭预览">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="m6 6 12 12m0-12L6 18"/></svg>
   </button>
-  <img id="lightboxImg" src="assets/screens/01-recommend.webp" alt="Novae 截图预览">
+  <img id="lightboxImg" src="assets/screens/music-showcase.webp" alt="Novae 截图预览">
 </div>
 <div class="toast" id="toast" role="status" aria-live="polite">已复制</div>
 
