@@ -255,6 +255,7 @@ Novae 1.4.9 是在 **Go + MyGo 原生 UI** 基础上继续打磨的正式版：�
 - GitHub Releases：<https://github.com/TongWang0808/novae-releases/releases/tag/v1.4.9>
 - Gitee Releases：<https://gitee.com/meiliwang0808/novae-releases/releases/tag/v1.4.9>
 - Gitee 资产镜像：<https://gitee.com/meiliwang0808/novae-releases-mirror/releases/tag/v1.4.9>（主仓附件配额已满，两个包在本公开镜像仓；旧版内置 Gitee 更新继续可用）
+- Gitee 镜像便携包：`Novae-1.4.9-Portable.zip`（`83,240,837` 字节，SHA-256 `47D64E919B5620EB91EC2CF163D2D11CE0A9FEF98C3DD966A3DE89E146DE5419`，内含 `Novae-1.4.9-Portable.exe`；Gitee 单文件上限 100 MB，解压后 exe 哈希与上表一致）
 
 ```text
 DD080AE5773B7177711FF2650DF9ECACE7AED3251C9266DB74AD96065989661A  Novae-1.4.9-Setup.exe
@@ -271,7 +272,7 @@ DD080AE5773B7177711FF2650DF9ECACE7AED3251C9266DB74AD96065989661A  Novae-1.4.9-Se
 
 **便携包**
 
-1. 下载 `Novae-1.4.9-Portable.exe`。
+1. 下载 `Novae-1.4.9-Portable.exe`（GitHub）；Gitee 镜像请下载 `Novae-1.4.9-Portable.zip` 并解压出同名 exe。
 2. 直接运行，或替换旧版 `Novae.exe`，用户数据、登录态、歌单与下载记录保留在 `%APPDATA%\Novae`。
 
 **通用**
