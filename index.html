@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Novae - 七个平台，一个播放器</title>
-<meta name="description" content="Novae 1.4.9 正式版：把 QQ 音乐、酷狗、酷我、网易云、华为音乐、汽水音乐与波点音乐放进同一个 Windows 播放器。新增音乐橱窗展（beta）、6 套歌词动效与 11 套鼠标指针主题，补齐 7 平台登录、下载、推荐、搜索与歌单导入，内存压到 200 MB 以下，封面毫秒级加载。">
+<title>Novae 1.5.0 - 九个平台，一个播放器</title>
+<meta name="description" content="Novae 1.5.0 正式版：把 QQ 音乐、酷狗、酷我、网易云、华为音乐、汽水音乐、波点音乐、Bilibili 与咪咕音乐放进同一个 Windows 播放器。全新原生视觉与交互、19 种 Folia 歌词动效、六种歌词页构图、最近播放回写与免登录意见反馈。">
 <meta name="theme-color" content="#fbfbfd">
 <meta name="color-scheme" content="light">
 <link rel="canonical" href="https://tongwang0808.github.io/novae-releases/">
@@ -17,13 +17,13 @@
 <link rel="manifest" href="site.webmanifest">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="zh_CN">
-<meta property="og:title" content="Novae - 七个平台，一个播放器">
-<meta property="og:description" content="七个音乐平台，同时登录、随时切换。为 Windows 桌面打造的多平台音乐播放器。">
+<meta property="og:title" content="Novae 1.5.0 - 九个平台，一个播放器">
+<meta property="og:description" content="九个音乐平台，同时登录、随时切换。全新原生视觉、19 种 Folia 歌词动效与九平台体验升级。">
 <meta property="og:url" content="https://tongwang0808.github.io/novae-releases/">
 <meta property="og:image" content="https://tongwang0808.github.io/novae-releases/assets/appicon.png">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Novae - 七个平台，一个播放器">
-<meta name="twitter:description" content="七个音乐平台，同时登录、随时切换。为 Windows 桌面打造的多平台音乐播放器。">
+<meta name="twitter:title" content="Novae 1.5.0 - 九个平台，一个播放器">
+<meta name="twitter:description" content="九个音乐平台，同时登录、随时切换。全新原生视觉、19 种 Folia 歌词动效与九平台体验升级。">
 <meta name="twitter:image" content="https://tongwang0808.github.io/novae-releases/assets/appicon.png">
 <script>document.documentElement.classList.add('js');</script>
 <style>
@@ -540,34 +540,34 @@ h3{font-size:clamp(30px,3.5vw,45px);line-height:1.1}
   <!-- ===== 首屏 ===== -->
   <header class="hero">
     <div class="wrap hero-copy">
-      <p class="eyebrow reveal">Novae 1.4.9 · Windows</p>
-      <h1 class="reveal" style="--delay:60ms"><span>七个平台。</span><span>一个播放器。</span></h1>
-      <p class="hero-lead reveal" style="--delay:120ms">QQ 音乐、酷狗、酷我、网易云、华为音乐、<b>汽水音乐</b>与<b>波点音乐</b>，同时登录、随时切换。也可以不登录平台，只接一个自建或公开的云端音源。</p>
+      <p class="eyebrow reveal">Novae 1.5.0 · Windows</p>
+      <h1 class="reveal" style="--delay:60ms"><span>九个平台。</span><span>一个播放器。</span></h1>
+      <p class="hero-lead reveal" style="--delay:120ms">QQ 音乐、酷狗、酷我、网易云、华为音乐、<b>汽水音乐</b>、<b>波点音乐</b>、<b>Bilibili</b> 与<b>咪咕音乐</b>，同时登录、随时切换。也可以不登录平台，只接一个自建或公开的云端音源。</p>
       <div class="hero-actions reveal" style="--delay:180ms">
-        <a class="btn primary" id="downloadPrimary" href="https://github.com/TongWang0808/novae-releases/releases/download/v1.4.9/Novae-1.4.9-Setup.exe" target="_blank" rel="noopener">
+        <a class="btn primary" id="downloadPrimary" href="https://github.com/TongWang0808/novae-releases/releases/download/v1.5.0/Novae-1.5.0-Setup.exe" target="_blank" rel="noopener">
           下载安装包
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 4v11m0 0 4-4m-4 4-4-4M5 20h14"/></svg>
         </a>
-        <a class="btn secondary" id="downloadPortable2" href="https://github.com/TongWang0808/novae-releases/releases/download/v1.4.9/Novae-1.4.9-Portable.exe" target="_blank" rel="noopener">便携版</a>
+        <a class="btn secondary" id="downloadPortable2" href="https://github.com/TongWang0808/novae-releases/releases/download/v1.5.0/Novae-1.5.0-Portable.exe" target="_blank" rel="noopener">便携版</a>
         <a class="text-link" href="#features">了解 Novae
           <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M2 6h8m0 0-3-3m3 3-3 3"/></svg>
         </a>
       </div>
-      <p class="hero-fine reveal" style="--delay:240ms">Windows 10 / 11 · x64<span class="sep">·</span>便携版 <span id="sizeText">106.0 MB</span><span class="sep">·</span>文件版本 1.4.9.0</p>
+      <p class="hero-fine reveal" style="--delay:240ms">Windows 10 / 11 · x64<span class="sep">·</span>便携版 <span id="sizeText">123.6 MB</span><span class="sep">·</span>文件版本 1.5.0.0</p>
     </div>
     <figure class="hero-stage reveal" style="--delay:300ms">
       <div class="hero-window">
         <img src="assets/screens/music-showcase.webp" srcset="assets/screens/960/music-showcase.webp 960w, assets/screens/music-showcase.webp 1072w" sizes="(max-width: 840px) calc(100vw - 30px), 1100px" alt="Novae 音乐橱窗展（beta）探索唱片界面" width="1072" height="677" fetchpriority="high">
       </div>
-      <figcaption class="hero-caption"><span>音乐橱窗（beta） · 探索唱片</span><span>Novae 1.4.9 · 界面参考</span></figcaption>
+      <figcaption class="hero-caption"><span>音乐橱窗（beta） · 探索唱片</span><span>Novae 1.4.9 实机 · 界面参考</span></figcaption>
     </figure>
   </header>
 
   <section class="platform-rail" aria-label="支持的音乐平台">
     <div class="wrap platform-rail-inner">
-      <div class="platform-rail-label">七个平台，同时在线</div>
+      <div class="platform-rail-label">九个平台，同时在线</div>
       <div class="platform-list">
-        <span>QQ 音乐</span><i></i><span>酷狗音乐</span><i></i><span>酷我音乐</span><i></i><span>网易云音乐</span><i></i><span>华为音乐</span><i></i><span>汽水音乐</span><i></i><span>波点音乐</span>
+        <span>QQ 音乐</span><i></i><span>酷狗音乐</span><i></i><span>酷我音乐</span><i></i><span>网易云音乐</span><i></i><span>华为音乐</span><i></i><span>汽水音乐</span><i></i><span>波点音乐</span><i></i><span>Bilibili</span><i></i><span>咪咕音乐</span>
       </div>
     </div>
   </section>
@@ -576,7 +576,7 @@ h3{font-size:clamp(30px,3.5vw,45px);line-height:1.1}
   <section class="statement">
     <div class="wrap statement-inner">
       <p class="eyebrow reveal">One Window</p>
-      <h2 class="reveal" style="--delay:60ms">不用在七个网页之间，<br>来回寻找同一首歌。</h2>
+      <h2 class="reveal" style="--delay:60ms">不用在九个网页之间，<br>来回寻找同一首歌。</h2>
       <p class="reveal" style="--delay:110ms">登录、歌单、最近播放、歌词与音质，被收进同一扇窗。平台还是原来的平台，操作却只需要一次。</p>
       <span class="statement-note reveal" style="--delay:160ms"><i></i>为 Windows 桌面设计 · 不内置音源与会员凭据</span>
     </div>
@@ -595,9 +595,9 @@ h3{font-size:clamp(30px,3.5vw,45px);line-height:1.1}
         <div class="feature-copy reveal">
           <p class="eyebrow">Accounts</p>
           <h3>一个账号中心。</h3>
-          <p>七个平台同时登录、随时切换，平台歌单同步读取。每个平台都保留自己的官方登录入口，不做统一假登录，也不绕开平台鉴权。</p>
+          <p>九个平台同时登录、随时切换，平台歌单同步读取。每个平台都保留自己的官方登录入口，不做统一假登录，也不绕开平台鉴权。</p>
           <div class="feature-points">
-            <span><i></i>扫码、QQ / 微信、手机号与网页授权</span>
+            <span><i></i>扫码、QQ / 微信、手机号与网页授权；Bilibili 与咪咕同样支持</span>
             <span><i></i>会员状态、到期时间与账号资料一屏看清</span>
             <span><i></i>平台歌单同步获取，不用切回网页</span>
           </div>
@@ -612,9 +612,9 @@ h3{font-size:clamp(30px,3.5vw,45px);line-height:1.1}
         <div class="feature-copy reveal">
           <p class="eyebrow">Listen</p>
           <h3>退到只剩音乐。</h3>
-          <p>大屏沉浸播放把封面、歌词与播放控制重新排布。界面不会抢走注意力，切歌、调音质、看歌词都仍在手边。</p>
+          <p>全新歌词页提供封面、黑胶、沉浸、舞台、纯净歌词、光影画廊六种构图；19 种 Folia 动效全屏铺满，背景、镜头、字体、字幕与后期参数都可编辑。</p>
           <div class="feature-points">
-            <span><i></i>逐行歌词与翻译开关，缺失时自动走备用链路</span>
+            <span><i></i>19 种 Folia 歌词动效，按模式自动保存参数</span>
             <span><i></i>平台取流失败时切换云端音源，不中断当前播放</span>
             <span><i></i>播放队列完整展开，当前视口固定五行</span>
           </div>
@@ -629,10 +629,10 @@ h3{font-size:clamp(30px,3.5vw,45px);line-height:1.1}
         <div class="feature-copy reveal">
           <p class="eyebrow">Craft</p>
           <h3>手感，也是设计。</h3>
-          <p>从玻璃表面的厚度，到按钮按下时的形变，再到指针划过界面的光斑。细节不喧哗，但每一次操作都有一致回应。</p>
+          <p>淡紫音符品牌色、透明唱片纹理、环境光场与封面取色；只在弹层、播放器等有前后关系的区域使用局部玻璃折射，细节克制而一致。</p>
           <div class="feature-points">
-            <span><i></i>超薄 / 薄 / 常规 / 厚 / 超厚五档材质</span>
-            <span><i></i>12 套主题，随桌面与心情切换</span>
+            <span><i></i>7 套深色 + 5 套浅色主题，Oklab 插值切换</span>
+            <span><i></i>高对比度、减少动态效果与 DPI 适配</span>
             <span><i></i>90% / 100% / 110% / 125% / 150% 全档缩放</span>
           </div>
         </div>
@@ -649,14 +649,14 @@ h3{font-size:clamp(30px,3.5vw,45px);line-height:1.1}
           <p>推荐页、账号页、设置页、队列与搜索页按逻辑宽度重排，窄档不出现被裁掉的按钮。</p>
         </div>
         <div class="detail-item">
-          <div class="detail-num">02 / QUEUE</div>
-          <h4>五行可视区</h4>
-          <p>队列不分页，完整列表一次展开；第六首起交给右侧滚动条，位置始终稳定。</p>
+          <div class="detail-num">02 / LYRICS</div>
+          <h4>19 种 Folia 动效</h4>
+          <p>凝彩 121 种构图、隐喻六种排版与八种运镜、花火 50 套镜头组合、雾笺多场景背景全部原生接入。</p>
         </div>
         <div class="detail-item">
-          <div class="detail-num">03 / FALLBACK</div>
-          <h4>平台与云端兜底</h4>
-          <p>平台接口不可用时切到云端 API，API 失败再回平台，不因一个请求结束整段播放。</p>
+          <div class="detail-num">03 / PLATFORMS</div>
+          <h4>九平台与跨平台匹配</h4>
+          <p>新增 Bilibili 与咪咕音乐；Bilibili 仅音频且不走兜底，咪咕支持天籁会员与歌曲橱窗音源匹配。</p>
         </div>
       </div>
     </div>
@@ -670,7 +670,7 @@ h3{font-size:clamp(30px,3.5vw,45px);line-height:1.1}
           <p class="eyebrow light reveal">Screens</p>
           <h2 class="reveal" style="--delay:50ms">看得见的界面，<br>也是正在运行的界面。</h2>
         </div>
-        <p class="reveal" style="--delay:90ms">十二张 1.4.9 实机截图，覆盖音乐橱窗、推荐、LX 音源、平台歌单、搜索、歌手与专辑、歌单导入、主题指针、沉浸播放、音质与反馈群。</p>
+        <p class="reveal" style="--delay:90ms">十二张 1.4.9 实机截图，覆盖音乐橱窗、推荐、LX 音源、平台歌单、搜索、歌手与专辑、歌单导入、主题指针、沉浸播放、音质与反馈群；1.5.0 已完成全新视觉重构，截图仅作栏目参考。</p>
       </div>
 
       <div class="showcase-stage">
@@ -701,7 +701,7 @@ h3{font-size:clamp(30px,3.5vw,45px);line-height:1.1}
         <button class="thumb" type="button" aria-label="查看音乐橱窗，探索唱片" aria-current="true" data-title="音乐橱窗，探索唱片" data-desc="音乐橱窗展（beta）把唱片墙搬进播放器，浏览、定位与播放一气呵成。" data-src="assets/screens/music-showcase.webp"><img src="assets/screens/thumbs/music-showcase.webp" alt="" loading="lazy"></button>
         <button class="thumb" type="button" aria-label="查看推荐页面，懂你想听" data-title="推荐页面，懂你想听" data-desc="每日专辑、音乐盲盒、今日精选与本周热听，打开就知道听什么。" data-src="assets/screens/recommend.webp"><img src="assets/screens/thumbs/recommend.webp" alt="" loading="lazy"></button>
         <button class="thumb" type="button" aria-label="查看 LX 音源，支持导入" data-title="LX 音源，支持导入" data-desc="支持导入洛雪音乐助手格式 DIY 源，平台无源时按严格匹配跨平台补源。" data-src="assets/screens/lx-source.webp"><img src="assets/screens/thumbs/lx-source.webp" alt="" loading="lazy"></button>
-        <button class="thumb" type="button" aria-label="查看平台歌单，同步获取" data-title="平台歌单，同步获取" data-desc="七大平台歌单同步读取，在 Novae 内直接浏览、收藏与播放。" data-src="assets/screens/platform-playlists.webp"><img src="assets/screens/thumbs/platform-playlists.webp" alt="" loading="lazy"></button>
+        <button class="thumb" type="button" aria-label="查看平台歌单，同步获取" data-title="平台歌单，同步获取" data-desc="九大平台歌单同步读取，在 Novae 内直接浏览、收藏与播放。" data-src="assets/screens/platform-playlists.webp"><img src="assets/screens/thumbs/platform-playlists.webp" alt="" loading="lazy"></button>
         <button class="thumb" type="button" aria-label="查看搜索联想，历史搜索" data-title="搜索联想，历史搜索" data-desc="输入即时联想，历史搜索留在手边，歌曲、歌手与专辑一页直达。" data-src="assets/screens/search-suggest.webp"><img src="assets/screens/thumbs/search-suggest.webp" alt="" loading="lazy"></button>
         <button class="thumb" type="button" aria-label="查看歌手卡片，专辑卡片" data-title="歌手卡片，专辑卡片" data-desc="歌手简介、热门歌曲与专辑卡片集中呈现，真实信息层级一目了然。" data-src="assets/screens/artist-album.webp"><img src="assets/screens/thumbs/artist-album.webp" alt="" loading="lazy"></button>
         <button class="thumb" type="button" aria-label="查看歌单链接，完整导入" data-title="歌单链接，完整导入" data-desc="粘贴平台歌单分享链接即可识别并跨平台导入，收藏不丢歌。" data-src="assets/screens/playlist-import.webp"><img src="assets/screens/thumbs/playlist-import.webp" alt="" loading="lazy"></button>
@@ -711,7 +711,7 @@ h3{font-size:clamp(30px,3.5vw,45px);line-height:1.1}
         <button class="thumb" type="button" aria-label="查看独立选择，平台音质" data-title="独立选择，平台音质" data-desc="为每个平台独立选择默认音质，真实档位清晰列出。" data-src="assets/screens/audio-quality.webp"><img src="assets/screens/thumbs/audio-quality.webp" alt="" loading="lazy"></button>
         <button class="thumb" type="button" aria-label="查看加入群聊，欢迎反馈" data-title="加入群聊，欢迎反馈" data-desc="扫码加入反馈群，问题、建议与版本反馈直接交流。" data-src="assets/screens/community.webp"><img src="assets/screens/thumbs/community.webp" alt="" loading="lazy"></button>
       </div>
-      <div class="gallery-foot"><span>界面参考 · Windows 10 / 11 · 1.4.9</span><span>点击缩略图切换，点击大图查看全屏</span></div>
+      <div class="gallery-foot"><span>1.4.9 实机界面参考 · 1.5.0 视觉已重构</span><span>点击缩略图切换，点击大图查看全屏</span></div>
     </div>
   </section>
 
@@ -721,7 +721,7 @@ h3{font-size:clamp(30px,3.5vw,45px);line-height:1.1}
       <div class="metrics-grid reveal">
         <div class="metric"><b id="usageCount">—</b><span>台设备使用过</span></div>
         <div class="metric"><b id="viewCount">—</b><span>项目页累计访问</span></div>
-        <div class="metric"><b>7</b><span>个音乐平台</span></div>
+        <div class="metric"><b>9</b><span>个音乐平台</span></div>
         <div class="metric"><b>5</b><span>档界面缩放</span></div>
       </div>
       <p class="metric-note">使用数据来自本机统计；访问量为 GitHub / Gitee 项目页累计，页面打开时实时读取。</p>
@@ -733,23 +733,23 @@ h3{font-size:clamp(30px,3.5vw,45px);line-height:1.1}
     <div class="wrap update-grid">
       <div class="update-version reveal">
         <span class="sr-only">最新版本</span>
-        <strong id="versionText">1.4.9</strong>
-        <small>2026-12-19<br>Windows x64</small>
-        <a class="text-link" href="https://github.com/TongWang0808/novae-releases/releases/tag/v1.4.9" target="_blank" rel="noopener">完整更新说明
+        <strong id="versionText">1.5.0</strong>
+        <small>2026-12-30<br>Windows x64</small>
+        <a class="text-link" href="https://github.com/TongWang0808/novae-releases/releases/tag/v1.5.0" target="_blank" rel="noopener">完整更新说明
           <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M2 6h8m0 0-3-3m3 3-3 3"/></svg>
         </a>
       </div>
       <div class="update-body reveal" style="--delay:70ms">
         <p class="eyebrow">Latest Release</p>
-        <h2>音乐橱窗展、歌词动效与全平台体验升级。</h2>
-        <p>1.4.9 新增音乐橱窗展（beta）、6 套歌词动效与 11 套卡通鼠标指针主题；补齐 7 平台登录、下载、推荐、歌单分类搜索与分享链接导入，同时把内存压到 200 MB 以下，歌词页使用 4K 封面，列表小图毫秒级加载。</p>
+        <h2>全新视觉、19 种歌词动效与九平台体验升级。</h2>
+        <p>1.5.0 完成全局原生视觉与交互重构、Folia 19 种歌词动效完整重写，新增 Bilibili 与咪咕音乐，补齐最近播放回写与免登录意见反馈；继续提供安装包与便携包，旧版 Release 与资产全部保留。</p>
         <div class="update-rows">
-          <div class="update-row"><em>01</em><p><b>音乐橱窗展（beta）</b>　首页入口与独立窗口；6×5 槽位、左右扩展柜、中央聆听室双唱机与关灯模式；滚轮左右滑动，内置 85 个主题资源并完成全主题适配。</p></div>
-          <div class="update-row"><em>02</em><p><b>歌词与动效</b>　群唱 / 流光 / 心象 / 浮名 / 倾诉 / 云阶 6 套动效，Shader 背景与音频响应；逐字歌词排版重写；歌词页封面升级 4K。</p></div>
-          <div class="update-row"><em>03</em><p><b>体验与交互</b>　11 套卡通鼠标指针主题；顶部空白可拖动并支持双击最大化；任务栏 / 托盘小播放器；播放页与队列支持定位当前播放。</p></div>
-          <div class="update-row"><em>04</em><p><b>登录与音源</b>　内嵌 MyGo 登录窗；汽水二维码、官方验证与自动续期；7 平台下载全链路验证，音质菜单只列真实档位，切源自动切换同档第二源。</p></div>
-          <div class="update-row"><em>05</em><p><b>推荐与每日专辑</b>　7 平台推荐接口接入推荐歌单 / 现在就听 / 每日 30 首；每日一张专辑使用真实专辑与歌手 + 歌曲拼图，修复酷狗每日专辑与歌手头像。</p></div>
-          <div class="update-row"><em>06</em><p><b>性能与封面</b>　内存压到 200 MB 以下；封面小图毫秒级加载；修复代理开关与全平台头像问题；版本号统一为 1.4.9 / 1.4.9.0。</p></div>
+          <div class="update-row"><em>01</em><p><b>全局视觉与交互</b>　淡紫音符品牌色、透明唱片纹理、环境光场与封面取色；7 深 + 5 浅主题 Oklab 插值、局部玻璃折射；全页面重排，歌词页六种构图，支持高对比度与减少动态效果。</p></div>
+          <div class="update-row"><em>02</em><p><b>19 种 Folia 歌词动效</b>　在群唱 / 流光 / 心象 / 浮名 / 倾诉 / 云阶基础上新增回环、莫奈、时计、镜台、商籁、凝彩、绘光、花火、雾笺、隐喻、町景、调谐、静止；全屏铺满并支持参数编辑。</p></div>
+          <div class="update-row"><em>03</em><p><b>Bilibili 与咪咕音乐</b>　Bilibili 仅保留音频，支持收藏夹 / 追更 / 逐字字幕歌词且不走兜底；咪咕支持手机号 + 密码 / 验证码、天籁会员与歌曲橱窗音源匹配。</p></div>
+          <div class="update-row"><em>04</em><p><b>最近播放与意见反馈</b>　新增酷我、华为、Bilibili 最近播放回写，QQ 与华为实号置顶验证；免登录反馈支持 300 字、5 个图片或视频附件、单次 100MB 与仓库切换。</p></div>
+          <div class="update-row"><em>05</em><p><b>字体与体验修复</b>　字体扩充到 26 款（鸿蒙黑体内置、25 款按需测速下载）；推荐卡片配色、方形排版与拼图优化；托盘 / 任务栏小播放器与华为每日 30 首修复。</p></div>
+          <div class="update-row"><em>06</em><p><b>性能与双包分发</b>　GPU / 无硬件加速双路径、暂停缓存画面、任务栏预览渲染复用；版本号统一为 1.5.0 / 1.5.0.0，GitHub 与 Gitee 均保留历史 Release 与资产。</p></div>
         </div>
       </div>  </section>
 
@@ -761,23 +761,23 @@ h3{font-size:clamp(30px,3.5vw,45px);line-height:1.1}
       <h2 class="reveal" style="--delay:50ms">把 Novae 放进桌面。<br>打开，就是播放器。</h2>
       <p class="download-lead reveal" style="--delay:100ms">两种方式任选：安装包一键装好，可选安装位置与快捷方式；便携包单文件，直接运行或替换旧版。账号、歌单、最近播放与下载记录都在 <code>%APPDATA%\Novae</code>，换包不会丢。</p>
       <div class="download-actions reveal" style="--delay:140ms">
-        <a class="btn primary" id="downloadInstaller" href="https://github.com/TongWang0808/novae-releases/releases/download/v1.4.9/Novae-1.4.9-Setup.exe" target="_blank" rel="noopener">GitHub 安装包</a>
-        <a class="btn secondary" id="downloadPortable" href="https://github.com/TongWang0808/novae-releases/releases/download/v1.4.9/Novae-1.4.9-Portable.exe" target="_blank" rel="noopener">GitHub 便携包</a>
+        <a class="btn primary" id="downloadInstaller" href="https://github.com/TongWang0808/novae-releases/releases/download/v1.5.0/Novae-1.5.0-Setup.exe" target="_blank" rel="noopener">GitHub 安装包</a>
+        <a class="btn secondary" id="downloadPortable" href="https://github.com/TongWang0808/novae-releases/releases/download/v1.5.0/Novae-1.5.0-Portable.exe" target="_blank" rel="noopener">GitHub 便携包</a>
       </div>
       <div class="download-actions download-actions-alt reveal" style="--delay:160ms">
-        <a class="text-link" id="downloadInstallerGitee" href="https://gitee.com/meiliwang0808/novae-releases-mirror/releases/download/v1.4.9/Novae-1.4.9-Setup.exe" target="_blank" rel="noopener">Gitee 安装包镜像</a>
-        <a class="text-link" id="downloadPortableGitee" href="https://gitee.com/meiliwang0808/novae-releases-mirror/releases/download/v1.4.9/Novae-1.4.9-Portable.zip" target="_blank" rel="noopener">Gitee 便携包镜像</a>
+        <a class="text-link" id="downloadInstallerGitee" href="https://gitee.com/meiliwang0808/novae-releases-mirror/releases/download/v1.5.0/Novae-1.5.0-Setup.exe" target="_blank" rel="noopener">Gitee 安装包镜像</a>
+        <a class="text-link" id="downloadPortableGitee" href="https://gitee.com/meiliwang0808/novae-releases-mirror/releases/download/v1.5.0/Novae-1.5.0-Portable.zip" target="_blank" rel="noopener">Gitee 便携包镜像</a>
       </div>
       <div class="download-spec reveal" style="--delay:180ms">
-        <div class="spec"><span>VERSION</span><b id="versionText2">1.4.9</b></div>
-        <div class="spec"><span>PORTABLE</span><b id="sizeText2">105,971,200 字节</b></div>
+        <div class="spec"><span>VERSION</span><b id="versionText2">1.5.0</b></div>
+        <div class="spec"><span>PORTABLE</span><b id="sizeText2">123,565,056 字节</b></div>
         <div class="spec"><span>PLATFORM</span><b>Windows x64</b></div>
-        <div class="spec"><span>FILE VERSION</span><b>1.4.9.0</b></div>
+        <div class="spec"><span>FILE VERSION</span><b>1.5.0.0</b></div>
       </div>
-      <div class="sha reveal"><span>SHA-256</span><code id="shaFull">367B322B45F6D3C8A2DA6C11777445F101047C8E4002AA2C3CC4CF9488633E40</code><button class="copy" id="copySha" type="button">复制</button></div>
+      <div class="sha reveal"><span>SHA-256</span><code id="shaFull">973C8B75ACE6322DBCAC24D600D0DBE4F27043769D615120B5789F3907E80DA4</code><button class="copy" id="copySha" type="button">复制</button></div>
       <div class="install-row reveal">
-        <div class="install-item"><em>01 / SETUP</em><p>运行 <code>Novae-1.4.9-Setup.exe</code>，可自选安装目录；勾选开始菜单 / 桌面快捷方式即可，不需要管理员权限。</p></div>
-        <div class="install-item"><em>02 / PORTABLE</em><p>或下载 <code>Novae-1.4.9-Portable.exe</code>，单文件直接运行，也可以覆盖旧版 <code>Novae.exe</code>。</p></div>
+        <div class="install-item"><em>01 / SETUP</em><p>运行 <code>Novae-1.5.0-Setup.exe</code>，可自选安装目录；勾选开始菜单 / 桌面快捷方式即可，不需要管理员权限。</p></div>
+        <div class="install-item"><em>02 / PORTABLE</em><p>或下载 <code>Novae-1.5.0-Portable.exe</code>，单文件直接运行，也可以覆盖旧版 <code>Novae.exe</code>。</p></div>
         <div class="install-item"><em>03 / START</em><p>SmartScreen 提示时选择“更多信息 → 仍要运行”。更多步骤见 <a href="usage.html">使用指南</a>。</p></div>
       </div>
     </div>
@@ -822,7 +822,7 @@ h3{font-size:clamp(30px,3.5vw,45px);line-height:1.1}
     </div>
     <div class="footer-legal">
       <p>本项目为独立实现，与华为、腾讯、网易、酷狗、酷我、抖音 / 汽水及其关联公司没有隶属、合作或代理关系。各平台名称、会员名称与相关权利归对应公司所有。</p>
-      <p>汽水会员整曲仍依赖本机 SodaM signer 或 <code>QISHUI_SIGNER_URL</code> / <code>QISHUI_SIGNER_TOKEN</code>；未配置时自动回退公开流或试听。</p>
+      <p>汽水会员整曲优先使用随包内置的 <code>x-helios</code> 本机签名器，也兼容本机 SodaM signer 或环境变量配置；仍无法取得完整流时回退公开流或试听。</p>
     </div>
     <div class="footer-bottom">
       <span>Copyright © 2026 Novae contributors. All rights reserved.</span>
@@ -944,7 +944,7 @@ h3{font-size:clamp(30px,3.5vw,45px);line-height:1.1}
       if (version) {
         setText("versionText", version);
         setText("versionText2", version);
-        document.title = "Novae " + version + " - 七个平台，一个播放器";
+        document.title = "Novae " + version + " - 九个平台，一个播放器";
       }
       if (asset && Number.isFinite(Number(asset.size))) {
         setText("sizeText", (Number(asset.size) / 1000000).toFixed(1) + " MB");
